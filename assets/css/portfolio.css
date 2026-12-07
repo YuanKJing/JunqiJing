@@ -31,6 +31,14 @@
 }
 
 @font-face {
+  font-family: "Shrikhand";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/shrikhand-400.woff2") format("woff2");
+}
+
+@font-face {
   font-family: "Caveat";
   font-style: normal;
   font-weight: 400;
@@ -1436,10 +1444,6 @@ video:focus-visible,
   background: var(--panel-tint);
 }
 
-.paper-visual--plain {
-  padding-top: 1.25rem;
-}
-
 .paper-figure {
   width: 100%;
   height: auto;
@@ -1469,6 +1473,51 @@ video:focus-visible,
 .paper-conference-mark--cvpr {
   width: min(7rem, calc(100% - 2rem));
   top: 0.75rem;
+}
+
+.paper-conference-mark--rss {
+  width: min(8.5rem, calc(100% - 2rem));
+}
+
+.paper-conference-mark--rss img {
+  border-radius: 0.2rem;
+}
+
+/*
+ * Cover for a paper with no figure yet: the method's name in Shrikhand,
+ * a heavy slanted display face, over an offset shadow copy of itself.
+ */
+.paper-cover {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 9rem;
+}
+
+.paper-cover__word {
+  position: relative;
+  display: inline-block;
+  padding: 0.05em 0.18em 0.12em 0.08em;
+  font-family: "Shrikhand", var(--font-serif);
+  font-size: clamp(3.2rem, 5.6vw, 4.8rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: transparent;
+  background: linear-gradient(115deg, #173b4c 8%, #285f78 42%, #3b82a0 60%, #d48a35 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  transform: rotate(-5deg);
+}
+
+.paper-cover__word::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: inherit;
+  color: rgba(23, 59, 76, 0.16);
+  content: attr(data-text);
+  transform: translate(0.06em, 0.07em);
 }
 
 .paper-conference-mark--brand {
@@ -1835,52 +1884,52 @@ video:focus-visible,
   object-fit: contain;
 }
 
-.demo-card:not(.demo-card--featured) {
+.demo-card:not(.demo-card--featured, .demo-card--group) {
   grid-column: auto;
   display: flex;
   flex-direction: column;
   align-self: stretch;
 }
 
-.demo-card:not(.demo-card--featured) .demo-media {
+.demo-card:not(.demo-card--featured, .demo-card--group) .demo-media {
   aspect-ratio: 16 / 9;
   flex: none;
 }
 
-.demo-card:not(.demo-card--featured).demo-card--portrait .robot-video {
+.demo-card:not(.demo-card--featured, .demo-card--group).demo-card--portrait .robot-video {
   object-fit: contain;
 }
 
 @media (max-width: 760px) {
-  .demo-card:not(.demo-card--featured).demo-card--portrait .demo-media {
+  .demo-card:not(.demo-card--featured, .demo-card--group).demo-card--portrait .demo-media {
     aspect-ratio: 4 / 5;
   }
 }
 
-.demo-card:not(.demo-card--featured) .demo-copy {
+.demo-card:not(.demo-card--featured, .demo-card--group) .demo-copy {
   display: flex;
   flex-direction: column;
   flex: 1;
   padding: 1rem 1.15rem;
 }
 
-.demo-card:not(.demo-card--featured) .demo-source a {
+.demo-card:not(.demo-card--featured, .demo-card--group) .demo-source a {
   color: var(--accent-deep);
   font-size: 0.88rem;
   font-weight: 700;
   text-underline-offset: 0.2em;
 }
 
-.demo-card:not(.demo-card--featured) .demo-tags {
+.demo-card:not(.demo-card--featured, .demo-card--group) .demo-tags {
   margin-top: auto;
   padding-top: 0.75rem;
 }
 
-.demo-card:not(.demo-card--featured) .demo-copy h3 {
+.demo-card:not(.demo-card--featured, .demo-card--group) .demo-copy h3 {
   font-size: 1.15rem;
 }
 
-.demo-card:not(.demo-card--featured) .demo-copy > p {
+.demo-card:not(.demo-card--featured, .demo-card--group) .demo-copy > p {
   font-size: 0.875rem;
   margin-top: 0.5rem;
 }
@@ -2493,6 +2542,192 @@ video:focus-visible,
   transform: translateY(-50%);
 }
 
+/*
+ * "More coming soon": one wave runs through the letters, lifting and tinting
+ * each in turn, while a small amber dot pulses beside them. Static when the
+ * visitor prefers reduced motion.
+ */
+.coming-soon {
+  display: inline-flex;
+  gap: 0.55rem;
+  align-items: center;
+  margin-top: 1.1rem !important;
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.coming-soon__pulse {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--sun);
+}
+
+.coming-soon__text,
+.coming-soon__dots {
+  display: inline-flex;
+}
+
+.coming-soon__dots {
+  margin-left: -0.5rem;
+}
+
+.coming-soon__char,
+.coming-soon__dots i {
+  display: inline-block;
+  font-style: normal;
+}
+
+@keyframes coming-soon-wave {
+  0%,
+  55%,
+  100% {
+    color: var(--muted);
+    transform: translateY(0);
+  }
+
+  18% {
+    color: var(--sun-deep);
+    transform: translateY(-0.3em);
+  }
+
+  32% {
+    color: var(--accent-deep);
+    transform: translateY(0);
+  }
+}
+
+@keyframes coming-soon-ping {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+@keyframes coming-soon-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+  }
+
+  30% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .coming-soon__char {
+    animation: coming-soon-wave 3.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+    animation-delay: calc(var(--i) * 55ms);
+  }
+
+  .coming-soon__pulse::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--sun);
+    content: "";
+    animation: coming-soon-ping 1.8s ease-out infinite;
+  }
+
+  .coming-soon__dots i {
+    animation: coming-soon-dot 1.4s ease-in-out infinite;
+  }
+
+  .coming-soon__dots i:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .coming-soon__dots i:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+}
+
+/* Robot Demos: one card holding a paper's demos, the first spanning it. */
+.demo-grid .demo-card--group {
+  display: block;
+  grid-column: 1 / -1;
+  padding: clamp(1.25rem, 2.8vw, 2rem);
+  background: var(--panel);
+}
+
+.demo-group__header h3 {
+  margin-top: 0.55rem;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.demo-group__header > p {
+  max-width: 62ch;
+  margin-top: 0.6rem !important;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.demo-group__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+  margin-top: clamp(1.1rem, 2.4vw, 1.6rem);
+}
+
+.demo-group__item {
+  min-width: 0;
+  margin: 0;
+}
+
+.demo-group__item--wide {
+  grid-column: 1 / -1;
+}
+
+.demo-group__item .demo-media {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+}
+
+.demo-group__item figcaption {
+  margin-top: 0.75rem;
+}
+
+.demo-group__item h4 {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.demo-group__item--wide h4 {
+  font-size: 1.25rem;
+}
+
+.demo-group__item figcaption p {
+  margin-top: 0.3rem !important;
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 760px) {
+  .demo-group__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .contact-strip {
   padding-block: clamp(3.5rem, 7vw, 5.5rem);
   border-top: 3px solid var(--accent);
@@ -2936,7 +3171,7 @@ video:focus-visible,
   }
 
   .demo-card--featured,
-  .demo-card:not(.demo-card--featured) {
+  .demo-card:not(.demo-card--featured, .demo-card--group) {
     grid-column: auto;
     grid-row: auto;
   }
@@ -3221,21 +3456,21 @@ video:focus-visible,
 
 /* Align each pair of demos on shared media, title, description and tag rows. */
 @media (min-width: 761px) {
-  .demo-card:not(.demo-card--featured) {
+  .demo-card:not(.demo-card--featured, .demo-card--group) {
     display: grid;
     grid-template-rows: subgrid;
     grid-row: span 5;
     row-gap: 0;
   }
 
-  .demo-card:not(.demo-card--featured) .demo-copy {
+  .demo-card:not(.demo-card--featured, .demo-card--group) .demo-copy {
     display: grid;
     grid-template-rows: subgrid;
     grid-row: span 4;
     row-gap: 0;
   }
 
-  .demo-card:not(.demo-card--featured) .demo-tags {
+  .demo-card:not(.demo-card--featured, .demo-card--group) .demo-tags {
     margin-top: 0;
     align-content: start;
   }

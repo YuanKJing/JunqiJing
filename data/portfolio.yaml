@@ -60,6 +60,33 @@ robot_demos:
   intro: >-
     From teleoperated demonstrations to model-driven manipulation: a look at
     real-world robot interaction, data collection, and coordinated control.
+  # One card holding the real-robot demos of the Drill paper (RSS 2027,
+  # under review). The first video spans the card; the others sit below it.
+  drill:
+    id: drill
+    venue: RSS 2027
+    status: Under review
+    title: "Drill: real-robot demos"
+    intro: >-
+      Coding agents learn long, multi-stage manipulation programs from a few
+      demonstrations, then fix each failure at the smallest scope that can
+      fix it. All three runs are real robots at real-time speed.
+    videos:
+      - title: Dual-arm long-horizon Tower of Hanoi
+        text: >-
+          A harder, longer version of the puzzle: two arms work together to
+          move every disc to its target peg in the right order.
+        video: videos/drill/dual-arm-hanoi.mp4
+        poster: images/demos/drill-dual-arm-hanoi.jpg
+        wide: true
+      - title: Single-arm Tower of Hanoi
+        text: One arm rebuilds the tower on another peg, disc by disc, without breaking the rules.
+        video: videos/drill/single-arm-hanoi.mp4
+        poster: images/demos/drill-single-arm-hanoi.jpg
+      - title: Building from a goal image
+        text: Given a picture of the target, the arm stacks the blocks into the matching shape.
+        video: videos/drill/goal-image-blocks.mp4
+        poster: images/demos/drill-goal-image-blocks.jpg
   items:
     - number: "01"
       id: co01-with-agent
@@ -133,6 +160,22 @@ robot_demos:
 publication:
   eyebrow: Selected publications
   items:
+  - venue: RSS 2027
+    year: '2027'
+    status: Under review
+    title: 'Not Every Trial Deserves a Token: Accelerating Robot Agents with Local Drilling'
+    # No paper page or links while the paper is under anonymous review.
+    cover_text: Drill
+    conference_logo: media/rss-logo.png
+    conference_logo_width: 640
+    conference_logo_height: 197
+    conference_logo_class: rss
+    summary: >-
+      Drill helps coding agents learn long, multi-stage robot tasks faster.
+      Programs learned from a few demos are split into checked phases, and
+      each failure is fixed at the smallest scope that can fix it instead of
+      replaying the whole run.
+    coming_soon: More coming soon
   - page: /publication/lff-bench
     venue: CVPR 2027
     year: '2027'

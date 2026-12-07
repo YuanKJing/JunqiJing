@@ -284,15 +284,26 @@
       </div>
 
       {{ range $publication := $data.publication.items }}
-        {{ $paperPage := site.GetPage $publication.page }}
-        {{ $paperImage := ($paperPage.Resources.ByType "image").GetMatch "*featured*" }}
+        {{/* A paper under anonymous review has no page: no figure, links, abstract or BibTeX. */}}
+        {{ $paperPage := false }}
+        {{ with $publication.page }}{{ $paperPage = site.GetPage . }}{{ end }}
         {{ $paperVisual := "" }}
-        {{ with $paperImage }}{{ $paperVisual = .Fit "1500x1000 webp q88" }}{{ end }}
-        {{ $slug := $paperPage.File.ContentBaseName | anchorize }}
-        {{ $abstract := $paperPage.Params.abstract }}
-        {{ $bib := $paperPage.Resources.GetMatch "cite.bib" }}
+        {{ $slug := anchorize $publication.title }}
+        {{ $abstract := "" }}
+        {{ $bib := false }}
+        {{ with $paperPage }}
+          {{ with (.Resources.ByType "image").GetMatch "*featured*" }}{{ $paperVisual = .Fit "1500x1000 webp q88" }}{{ end }}
+          {{ $slug = .File.ContentBaseName | anchorize }}
+          {{ $abstract = .Params.abstract }}
+          {{ $bib = .Resources.GetMatch "cite.bib" }}
+        {{ end }}
       <article class="publication-card">
-        <div class="paper-visual{{ if $publication.status }} paper-visual--plain{{ end }}">
+        <div class="paper-visual">
+          {{ with $publication.cover_text }}
+            <div class="paper-cover" role="img" aria-label="{{ . }}">
+              <span class="paper-cover__word" data-text="{{ . }}">{{ . }}</span>
+            </div>
+          {{ end }}
           {{ with $paperVisual }}
           <div class="paper-media"{{ if $publication.teaser_video }} data-paper-teaser{{ end }}>
             <img
@@ -312,8 +323,7 @@
             {{ end }}
           </div>
           {{ end }}
-          {{ if $publication.status }}{{/* A paper under review carries no venue logo; its status shows beside the venue name. */}}
-          {{ else if $publication.logo }}
+          {{ if $publication.logo }}
             {{ with resources.Get $publication.logo }}
               {{ $brandLogo := .Resize "640x webp" }}
               <div class="paper-conference-mark paper-conference-mark--brand" role="img" aria-label="{{ $publication.logo_alt }} logo">
@@ -337,14 +347,16 @@
             <p class="publication-venue">{{ $publication.venue }}</p>
             {{ with $publication.status }}<span class="publication-status">{{ . }}</span>{{ end }}
           </div>
-          <h3><a href="{{ $paperPage.RelPermalink }}">{{ $publication.title }}</a></h3>
-          {{ with $paperPage.Params.authors }}
+          <h3>{{ with $paperPage }}<a href="{{ .RelPermalink }}">{{ $publication.title }}</a>{{ else }}{{ $publication.title }}{{ end }}</h3>
+          {{ with $paperPage }}{{ with .Params.authors }}
             <p class="publication-authors">
               {{ range $index, $author := . }}{{ if $index }} · {{ end }}{{ if eq $author "admin" }}<strong>Junqi Jing</strong>{{ else }}{{ $author }}{{ end }}{{ end }}
               {{ with $publication.contributor_credit }} <strong class="publication-contributor-credit">{{ . }}</strong>{{ end }}
             </p>
-          {{ end }}
+          {{ end }}{{ end }}
           <p class="publication-summary">{{ $publication.summary }}</p>
+          {{ with $publication.coming_soon }}{{ partial "coming-soon.html" . }}{{ end }}
+          {{ with $paperPage }}
           <nav class="publication-actions" aria-label="Links for {{ $publication.title }}">
             {{ with $publication.paper_url }}<a href="{{ . }}" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a>{{ end }}
             {{ with $publication.blog_url }}<a href="{{ . }}" target="_blank" rel="noopener">Tech Blog <span aria-hidden="true">↗</span></a>{{ end }}
@@ -354,8 +366,9 @@
             {{ with $publication.code_url }}<a href="{{ . }}" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>{{ end }}
             {{ with $abstract }}<button type="button" class="paper-toggle" aria-expanded="false" aria-controls="abstract-{{ $slug }}">Abstract</button>{{ end }}
             {{ with $bib }}<button type="button" class="paper-toggle" aria-expanded="false" aria-controls="bibtex-{{ $slug }}">BibTeX</button>{{ end }}
-            <a href="{{ $paperPage.RelPermalink }}">Details</a>
+            <a href="{{ .RelPermalink }}">Details</a>
           </nav>
+          {{ end }}
           {{ with $abstract }}
             <div class="paper-panel" id="abstract-{{ $slug }}" hidden>
               <p>{{ . | markdownify }}</p>
@@ -412,6 +425,45 @@
       */}}
 
       <div class="demo-grid">
+        {{ with $data.robot_demos.drill }}
+          <article id="{{ .id }}" class="demo-card demo-card--group" aria-labelledby="{{ .id }}-title">
+            <header class="demo-group__header">
+              <div class="publication-meta">
+                <p class="publication-venue">{{ .venue }}</p>
+                {{ with .status }}<span class="publication-status">{{ . }}</span>{{ end }}
+              </div>
+              <h3 id="{{ .id }}-title">{{ .title }}</h3>
+              <p>{{ .intro }}</p>
+            </header>
+            <div class="demo-group__grid">
+              {{ range $i, $clip := .videos }}
+                <figure class="demo-group__item{{ if $clip.wide }} demo-group__item--wide{{ end }}">
+                  <div class="demo-media">
+                    <video
+                      class="robot-video"
+                      muted
+                      loop
+                      playsinline
+                      controls
+                      preload="none"
+                      poster="{{ $clip.poster | relURL }}"
+                      data-robot-video
+                      aria-label="{{ $clip.title }} demonstration video">
+                      <source src="{{ $clip.video | relURL }}" type="video/mp4">
+                      Your browser does not support embedded video.
+                    </video>
+                    <span class="demo-number">Task {{ add $i 1 }}</span>
+                  </div>
+                  <figcaption>
+                    <h4>{{ $clip.title }}</h4>
+                    <p>{{ $clip.text }}</p>
+                  </figcaption>
+                </figure>
+              {{ end }}
+            </div>
+            {{ partial "coming-soon.html" "More coming soon" }}
+          </article>
+        {{ end }}
         {{ range $index, $demo := $data.robot_demos.items }}
           {{ $video := $demo.video | default "" }}
           {{ $isRemoteVideo := or (hasPrefix $video "https://") (hasPrefix $video "http://") }}

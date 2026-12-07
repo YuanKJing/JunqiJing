@@ -19,6 +19,9 @@ The site is built with Hugo Blox and deployed to GitHub Pages.
   `config/_default/params.yaml`).
 - Paper cards: `teaser_video` in `data/portfolio.yaml` adds a hover clip;
   a `cite.bib` beside a paper's `index.md` adds the BibTeX panel.
+- Paper without a page yet (under anonymous review): leave out `page` and
+  give `cover_text` for a typeset cover (Shrikhand, `static/fonts`, OFL) and
+  `coming_soon` for the animated line (`layouts/partials/coming-soon.html`).
 - Hobbies photo wall: put the photographs in one folder and run
   `python3 scripts/build_gallery.py <folder>` (needs ffmpeg). It strips
   metadata, resizes to 1440 px, orders the photos round the colour wheel and
@@ -51,6 +54,7 @@ under `assets/`, such as the CoCoMatrix logo shared with the Publications page.
 | CoCoMatrix | Existing `assets/media/coco-matrix-logo.png`, shared with the CO01 publication. |
 | HIT, POSTECH | SVG files supplied by Junqi; POSTECH has an explicit viewBox for responsive scaling. |
 | CUHK | [Emblem of CU.png](https://commons.wikimedia.org/wiki/File:Emblem_of_CU.png) on Wikimedia Commons, marked public domain; resized to 256 px wide. |
+| RSS 2027 | The "Robotics Science & Systems" panel cropped from the [RSS 2027 banner](https://roboticsconference.org/images/rss2027-banner.svg), saved as `assets/media/rss-logo.png`. |
 | LEAP Lab | [Official logo](https://www.leaplab.ai/images/logo.png) |
 | KNOWIN AI | [Official product page logo](https://knowinai.com/assets/images/figma/shared/logo.svg); intrinsic dimensions normalized and its monochrome fill set to dark ink for the light background. |
 | Tsinghua University | [Purple university seal, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tsinghua_University_Logo.svg), attributed there to Tsinghua University. |
