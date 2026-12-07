@@ -100,10 +100,6 @@
               <p>{{ . | markdownify }}</p>
             {{ end }}
 
-            <div class="interest-list" aria-label="Research interests">
-              {{ range $data.hero.interests }}<span>{{ . }}</span>{{ end }}
-            </div>
-
             <div class="availability-note">
               <span class="availability-dot" aria-hidden="true"></span>
               <strong>{{ $data.hero.status }}</strong>
@@ -114,24 +110,21 @@
       </div>
     </section>
 
-    {{/* Temporarily hidden. Remove this opening comment line and its closing marker to restore Research Directions.
+    {{/* Research directions: one row of three, between the biography and the news. */}}
     <section class="portfolio-chapter about-research" id="research" aria-labelledby="research-heading">
       <div class="portfolio-container">
-        <div class="chapter-heading">
+        <div class="subsection-heading">
           <div>
-            <p class="chapter-label">Research directions</p>
             <h2 id="research-heading">{{ $data.research.title }}</h2>
+            <p class="subsection-intro">{{ $data.research.intro }}</p>
           </div>
-          <div class="chapter-heading__body">
-            <p>{{ $data.research.intro }}</p>
-            <a href="{{ "publication/" | relURL }}">View all publications <span aria-hidden="true">↗</span></a>
-          </div>
+          <a href="{{ "publication/" | relURL }}">Publications</a>
         </div>
         <div class="research-areas">
           {{ range $index, $area := $data.research.areas }}
             <article class="research-area">
               <span>{{ printf "%02d" (add $index 1) }}</span>
-              <h3>{{ $area.title }}</h3>
+              <h3>{{ $area.title }}{{ with $area.short }} <abbr>({{ . }})</abbr>{{ end }}</h3>
               <p>{{ $area.text }}</p>
               <div class="research-area__tags">
                 {{ range $area.tags }}<span>{{ . }}</span>{{ end }}
@@ -141,8 +134,6 @@
         </div>
       </div>
     </section>
-
-    */}}
 
     <section class="portfolio-chapter news-chapter" id="news" aria-labelledby="news-heading">
       <div class="portfolio-container">
@@ -196,13 +187,11 @@
         <div id="journey">
         {{ range $group := $data.journey.groups }}
           <h2 class="journey-group-title">{{ $group.title }}</h2>
-          <div class="journey-list">
+          <div class="journey-list" data-journey-rail>
           {{ range where $data.journey.items "group" $group.key }}
             <article class="journey-item{{ if .current }} journey-item--current{{ end }}">
-              <div class="journey-date">
-                {{ if .current }}<span class="current-pulse" aria-hidden="true"></span>{{ end }}
-                {{ .date }}
-              </div>
+              <span class="journey-node" aria-hidden="true"></span>
+              <div class="journey-date">{{ .date }}</div>
               <div class="journey-copy">
                 <div class="journey-heading">
                   <h3>{{ .role }}</h3>
@@ -297,7 +286,7 @@
           {{ $abstract = .Params.abstract }}
           {{ $bib = .Resources.GetMatch "cite.bib" }}
         {{ end }}
-      <article class="publication-card">
+      <article class="publication-card" id="paper-{{ $publication.id | default $slug }}">
         <div class="paper-visual">
           {{ with $publication.cover_text }}
             <div class="paper-cover" role="img" aria-label="{{ . }}">
@@ -306,14 +295,19 @@
           {{ end }}
           {{ with $paperVisual }}
           <div class="paper-media"{{ if $publication.teaser_video }} data-paper-teaser{{ end }}>
-            <img
-              class="paper-figure"
-              src="{{ .RelPermalink }}"
-              width="{{ .Width }}"
-              height="{{ .Height }}"
-              alt="{{ $publication.image_alt }}"
-              loading="lazy"
-              decoding="async">
+            {{/* The figure is small on the card; a click opens it full size. */}}
+            <button type="button" class="paper-zoom" data-figure-zoom
+              data-full="{{ .RelPermalink }}" data-width="{{ .Width }}" data-height="{{ .Height }}"
+              aria-label="Enlarge figure: {{ $publication.image_alt }}">
+              <img
+                class="paper-figure"
+                src="{{ .RelPermalink }}"
+                width="{{ .Width }}"
+                height="{{ .Height }}"
+                alt="{{ $publication.image_alt }}"
+                loading="lazy"
+                decoding="async">
+            </button>
             {{/* A short muted clip plays over the figure on hover; the button does the same for touch and keyboard. */}}
             {{ with $publication.teaser_video }}
               <video class="paper-teaser" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true">
@@ -355,8 +349,7 @@
             </p>
           {{ end }}{{ end }}
           <p class="publication-summary">{{ $publication.summary }}</p>
-          {{ with $publication.coming_soon }}{{ partial "coming-soon.html" . }}{{ end }}
-          {{ with $paperPage }}
+          {{ if or $paperPage $publication.demo_url }}
           <nav class="publication-actions" aria-label="Links for {{ $publication.title }}">
             {{ with $publication.paper_url }}<a href="{{ . }}" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a>{{ end }}
             {{ with $publication.blog_url }}<a href="{{ . }}" target="_blank" rel="noopener">Tech Blog <span aria-hidden="true">↗</span></a>{{ end }}
@@ -364,11 +357,13 @@
             {{ with $publication.project_url }}<a href="{{ . }}" target="_blank" rel="noopener">Project page <span aria-hidden="true">↗</span></a>{{ end }}
             {{ with $publication.openreview_url }}<a href="{{ . }}" target="_blank" rel="noopener">OpenReview <span aria-hidden="true">↗</span></a>{{ end }}
             {{ with $publication.code_url }}<a href="{{ . }}" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>{{ end }}
+            {{ with $publication.demo_url }}<a href="{{ . | relURL }}">Watch demos <span aria-hidden="true">→</span></a>{{ end }}
             {{ with $abstract }}<button type="button" class="paper-toggle" aria-expanded="false" aria-controls="abstract-{{ $slug }}">Abstract</button>{{ end }}
             {{ with $bib }}<button type="button" class="paper-toggle" aria-expanded="false" aria-controls="bibtex-{{ $slug }}">BibTeX</button>{{ end }}
-            <a href="{{ .RelPermalink }}">Details</a>
+            {{ with $paperPage }}<a href="{{ .RelPermalink }}">Details</a>{{ end }}
           </nav>
           {{ end }}
+          {{ with $publication.coming_soon }}{{ partial "coming-soon.html" . }}{{ end }}
           {{ with $abstract }}
             <div class="paper-panel" id="abstract-{{ $slug }}" hidden>
               <p>{{ . | markdownify }}</p>
@@ -385,15 +380,13 @@
 
       {{ end }}
 
-      {{ with $data.publication.upcoming }}
-        <aside class="publication-upcoming" aria-labelledby="upcoming-publication-title">
-          <span>{{ .status }}</span>
-          <div>
-            <h3 id="upcoming-publication-title">{{ .topic }}</h3>
-            <p>{{ .note }}</p>
-          </div>
-        </aside>
-      {{ end }}
+      <dialog class="photo-lightbox figure-lightbox" aria-label="Figure viewer">
+        <figure>
+          <img alt="">
+          <figcaption></figcaption>
+        </figure>
+        <button type="button" class="photo-lightbox__close" aria-label="Close">×</button>
+      </dialog>
     </div>
   </section>
   {{ end }}
@@ -414,15 +407,18 @@
         <figcaption class="photo-watermark">Photographed by JJ</figcaption>
       </figure>
 
-      {{/* Temporarily hidden. Remove this opening comment line and its closing marker to restore the demo introduction.
       <div class="chapter-heading chapter-heading--after-photo">
         <div>
-          <p class="chapter-label">{{ $data.robot_demos.eyebrow }}</p>
-          <h2 id="demos-heading">From demonstrations to robot skills.</h2>
+          <h2 id="demos-heading">{{ $data.robot_demos.title }}</h2>
         </div>
         <div class="chapter-heading__body"><p>{{ $data.robot_demos.intro }}</p></div>
       </div>
-      */}}
+
+      {{/* Jump links: one per card that has an id and a nav_label. */}}
+      <nav class="demo-index" aria-label="Demos on this page">
+        {{ with $data.robot_demos.drill }}{{ if and .id .nav_label }}<a href="#{{ .id }}">{{ .nav_label }}</a>{{ end }}{{ end }}
+        {{ range $data.robot_demos.items }}{{ if and .id .nav_label }}<a href="#{{ .id }}">{{ .nav_label }}</a>{{ end }}{{ end }}
+      </nav>
 
       <div class="demo-grid">
         {{ with $data.robot_demos.drill }}
@@ -439,6 +435,7 @@
               </div>
               <h3 id="{{ .id }}-title">{{ .title }}</h3>
               <p>{{ .intro }}</p>
+              {{ with .paper_url }}<a class="demo-group__paper" href="{{ . | relURL }}">About the paper <span aria-hidden="true">→</span></a>{{ end }}
             </header>
             <div class="demo-group__grid">
               {{ range $i, $clip := .videos }}
@@ -476,7 +473,8 @@
           {{ $hasVideo := or $isRemoteVideo $hasLocalVideo }}
           {{ if $hasVideo }}
             <article {{ with $demo.id }}id="{{ . }}" {{ end }}class="demo-card{{ if $demo.featured }} demo-card--featured{{ end }} demo-card--{{ $demo.orientation | default "landscape" }}" data-demo-number="{{ $demo.number }}">
-              <div class="demo-media">
+              {{/* A portrait clip sits on a blurred copy of its own poster instead of flat bars. */}}
+              <div class="demo-media"{{ if and (eq $demo.orientation "portrait") $demo.poster }} style="--demo-poster: url('{{ $demo.poster | relURL }}')"{{ end }}>
                 <video
                   class="robot-video"
                   muted
@@ -525,29 +523,6 @@
         <h1 class="page-banner-title">Hobbies</h1>
         <figcaption class="photo-watermark">Photographed by JJ</figcaption>
       </figure>
-
-      {{/* Two columns: the heading, intro and invitation stay pinned on the
-           left while the entries scroll on the right. */}}
-      <div class="hobbies-layout">
-        <div class="hobbies-aside">
-          <h2 id="hobbies-heading">What keeps me curious and moving</h2>
-          <p class="hobbies-intro">{{ $data.hobbies.intro }}</p>
-          <div class="hobbies-invite">
-            <p>Up for a hike, a badminton match, or a Civilization VI session?</p>
-            <a href="mailto:{{ $data.contact.email }}">Let me know</a>
-          </div>
-        </div>
-
-        <div class="hobbies-list">
-          {{ range $item := $data.hobbies.items }}
-            <article class="hobby-entry">
-              <span class="hobby-entry__icon" aria-hidden="true">{{ $item.emoji }}</span>
-              <h3>{{ $item.title }}</h3>
-              <p>{{ $item.text | markdownify }}</p>
-            </article>
-          {{ end }}
-        </div>
-      </div>
 
       {{/*
         Photographs: three rings of photos ordered round the colour wheel by
@@ -618,6 +593,29 @@
           <button type="button" class="photo-lightbox__close" aria-label="Close">×</button>
         </dialog>
       {{ end }}
+
+      {{/* Two columns: the heading, intro and invitation stay pinned on the
+           left while the entries scroll on the right. */}}
+      <div class="hobbies-layout">
+        <div class="hobbies-aside">
+          <h2 id="hobbies-heading">What keeps me curious and moving</h2>
+          <p class="hobbies-intro">{{ $data.hobbies.intro }}</p>
+          <div class="hobbies-invite">
+            <p>Up for a hike, a badminton match, or a Civilization VI session?</p>
+            <a href="mailto:{{ $data.contact.email }}">Let me know</a>
+          </div>
+        </div>
+
+        <div class="hobbies-list">
+          {{ range $item := $data.hobbies.items }}
+            <article class="hobby-entry">
+              <span class="hobby-entry__icon" aria-hidden="true">{{ $item.emoji }}</span>
+              <h3>{{ $item.title }}</h3>
+              <p>{{ $item.text | markdownify }}</p>
+            </article>
+          {{ end }}
+        </div>
+      </div>
     </div>
   </section>
   {{ end }}

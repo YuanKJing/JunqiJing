@@ -27,6 +27,15 @@ The site is built with Hugo Blox and deployed to GitHub Pages.
   metadata, resizes to 1440 px, orders the photos round the colour wheel and
   writes `assets/media/gallery/` and `data/gallery.yaml`. Add an `alt:` line
   to any photo in `data/gallery.yaml` to caption it in the viewer.
+- Links between a paper and its demos: `demo_url` on a publication adds a
+  "Watch demos" link; `paper_url` on `robot_demos.drill` links back. A
+  publication's `id` sets its anchor (`#paper-<id>`).
+- Paper and news pages: the rail marks their section, and
+  `layouts/partials/components/breadcrumb.html` adds the link back to it
+  (switched on by `cascade.show_breadcrumb` in the section's `_index.md`).
+- Motion: rows and cards below the fold rise in as they are reached, and the
+  Experiences rail fills with scrolling. Both are skipped when the visitor
+  prefers reduced motion.
 - Profile photo and author information: `content/authors/admin/`
 - Robot demo media: `static/videos/`
 
@@ -75,15 +84,19 @@ links through each item's `mentorship.label` and `mentorship.people` fields.
 
 ```yaml
 - number: "02"
-  title: Object grasping
+  id: object-grasping        # anchor for the jump links
+  nav_label: Grasping        # text of the jump link under the page heading
+  title: Object Grasping
   description: A concise description of the task, method, and your role.
   poster: ""
   video: videos/grasping-demo.mp4
   status: Real robot video
   tags:
-    - Real robot
     - Dexterous manipulation
 ```
+
+A demo with `orientation: portrait` and a `poster` gets a blurred copy of the
+poster behind the clip instead of flat side bars.
 
 The page automatically switches the slot from its placeholder to the real
 player. Phones show the poster and native play controls. On desktop, a video can

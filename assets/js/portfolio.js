@@ -313,6 +313,98 @@
       }
     }
 
+    // Paper figures are small on their cards; a click shows one full size
+    // in a dialog. Esc, the close button or a click on the dark area closes it.
+    const figureBox = document.querySelector(".figure-lightbox");
+    if (figureBox && typeof figureBox.showModal === "function") {
+      const image = figureBox.querySelector("img");
+      const caption = figureBox.querySelector("figcaption");
+      let opener = null;
+      document.querySelectorAll("[data-figure-zoom]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const thumb = button.querySelector("img");
+          opener = button;
+          image.src = button.dataset.full;
+          image.width = Number(button.dataset.width);
+          image.height = Number(button.dataset.height);
+          image.alt = thumb?.alt || "";
+          caption.textContent = thumb?.alt || "";
+          figureBox.showModal();
+        });
+      });
+      figureBox.querySelector(".photo-lightbox__close").addEventListener("click", () => figureBox.close());
+      figureBox.addEventListener("click", (event) => {
+        if (event.target === figureBox) figureBox.close();
+      });
+      figureBox.addEventListener("close", () => opener?.focus({ preventScroll: true }));
+    }
+
+    // Rows and cards below the fold rise in as they are reached. Anything
+    // already on screen (or above it) is left alone, so nothing visible ever
+    // blinks; rows that arrive together are staggered slightly.
+    if (root.classList.contains("portfolio-motion") && !reduceMotion) {
+      const revealTargets = [...document.querySelectorAll(
+        ".research-area, .news-item, .journey-item, .honors-item, .publication-card, .demo-card, .hobby-entry",
+      )].filter((element) => element.getBoundingClientRect().top > window.innerHeight);
+      revealTargets.forEach((element) => element.classList.add("reveal-pending"));
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        let order = 0;
+        for (const entry of entries) {
+          const element = entry.target;
+          const above = entry.boundingClientRect.bottom < 0;
+          if (!entry.isIntersecting && !above) continue;
+          observer.unobserve(element);
+          element.classList.remove("reveal-pending");
+          if (above) continue;
+          element.style.setProperty("--reveal-delay", `${Math.min(order, 5) * 70}ms`);
+          order += 1;
+          element.classList.add("reveal-run");
+          element.addEventListener("animationend", (event) => {
+            if (event.target !== element) return;
+            element.classList.remove("reveal-run");
+            element.style.removeProperty("--reveal-delay");
+          });
+        }
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+      revealTargets.forEach((element) => revealObserver.observe(element));
+    }
+
+    // Experiences: each timeline's rail fills down to a line a little below
+    // the middle of the window, and an entry's node lights once the rail
+    // reaches it. Without motion the rail stays drawn in full.
+    const rails = [...document.querySelectorAll("[data-journey-rail]")];
+    if (rails.length && !reduceMotion) {
+      const tracked = rails.map((rail) => ({
+        rail,
+        items: [...rail.querySelectorAll(".journey-item")].map((item) => ({
+          item,
+          node: item.querySelector(".journey-node"),
+        })),
+      }));
+      rails.forEach((rail) => rail.classList.add("is-tracking"));
+      let railFrame = 0;
+      const drawRails = () => {
+        railFrame = 0;
+        const line = window.innerHeight * 0.62;
+        for (const { rail, items } of tracked) {
+          const box = rail.getBoundingClientRect();
+          const fill = Math.max(0, Math.min(box.height, line - box.top));
+          rail.style.setProperty("--journey-fill", `${fill.toFixed(1)}px`);
+          for (const { item, node } of items) {
+            if (!node) continue;
+            const nodeBox = node.getBoundingClientRect();
+            item.classList.toggle("is-reached", nodeBox.top + nodeBox.height / 2 - box.top <= fill);
+          }
+        }
+      };
+      const queueRails = () => {
+        if (!railFrame) railFrame = window.requestAnimationFrame(drawRails);
+      };
+      drawRails();
+      window.addEventListener("scroll", queueRails, { passive: true });
+      window.addEventListener("resize", queueRails);
+    }
+
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) videos.forEach(video => video.pause());
     });

@@ -3,7 +3,19 @@
      to the new one. Pseudo-elements cannot carry a view-transition-name. */}}
 <script>
   (() => {
-    const current = document.querySelector("#nav-menu .nav-link.active");
+    let current = document.querySelector("#nav-menu .nav-link.active");
+    {{/* A paper or news page belongs to a rail entry too: mark its parent. */}}
+    {{- $parent := "" -}}
+    {{- if and .IsPage (eq .Section "publication") }}{{ $parent = "publication/" | relURL }}{{ end -}}
+    {{- if eq .Section "post" }}{{ $parent = site.Home.RelPermalink }}{{ end -}}
+    {{- with $parent }}
+    if (!current) {
+      const parentPath = {{ . }};
+      current = [...document.querySelectorAll("#nav-menu .nav-link")]
+        .find((link) => new URL(link.href, location.href).pathname === parentPath) || null;
+      current?.classList.add("active");
+    }
+    {{- end }}
     if (!current || current.querySelector(".nav-marker")) return;
     const marker = document.createElement("span");
     marker.className = "nav-marker";

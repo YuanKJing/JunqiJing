@@ -19,15 +19,13 @@ hero:
   interests:
     - World Model
     - Embodied Agent
-    - RSI
+    - Recursive Self-Improvement (RSI)
 
 research:
-  eyebrow: Research agenda
-  title: From prediction to physical action.
+  title: Research directions
   intro: >-
-    My work connects world models, embodied agents, and RSI. I am interested in
-    how predictive representations and learning from interaction can help
-    intelligent systems understand the physical world and improve their behavior.
+    How predictive models and learning from interaction help robots understand
+    the physical world and improve their own behavior.
   areas:
     - number: "01"
       title: World Model
@@ -46,7 +44,8 @@ research:
         - Policy learning
         - Robot control
     - number: "03"
-      title: RSI
+      title: Recursive Self-Improvement
+      short: RSI
       text: >-
         Exploring how intelligent systems can use feedback and experience to
         iteratively improve their reasoning and behavior.
@@ -55,7 +54,6 @@ research:
         - Learning from feedback
 
 robot_demos:
-  eyebrow: Real-robot work
   title: Robots, not just benchmarks.
   intro: >-
     From teleoperated demonstrations to model-driven manipulation: a look at
@@ -67,30 +65,33 @@ robot_demos:
     venue: RSS 2027
     logo: media/rss-logo.png
     status: Under review
-    title: "Drill: real-robot demos"
+    title: "Drill: Real-Robot Demos"
+    nav_label: Drill
+    paper_url: publication/#paper-drill
     intro: >-
       Coding agents learn long, multi-stage manipulation programs from a few
       demonstrations, then fix each failure at the smallest scope that can
       fix it. All three runs are real robots at real-time speed.
     videos:
-      - title: Dual-arm long-horizon Tower of Hanoi
+      - title: Dual-Arm Long-Horizon Tower of Hanoi
         text: >-
           A harder, longer version of the puzzle: two arms work together to
           move every disc to its target peg in the right order.
         video: videos/drill/dual-arm-hanoi.mp4
         poster: images/demos/drill-dual-arm-hanoi.jpg
         wide: true
-      - title: Single-arm Tower of Hanoi
+      - title: Single-Arm Tower of Hanoi
         text: One arm rebuilds the tower on another peg, disc by disc, without breaking the rules.
         video: videos/drill/single-arm-hanoi.mp4
         poster: images/demos/drill-single-arm-hanoi.jpg
-      - title: Building from a goal image
+      - title: Building from a Goal Image
         text: Given a picture of the target, the arm stacks the blocks into the matching shape.
         video: videos/drill/goal-image-blocks.mp4
         poster: images/demos/drill-goal-image-blocks.jpg
   items:
     - number: "01"
       id: co01-with-agent
+      nav_label: CO01 with Agent
       title: "CO01 with Agent"
       featured: true
       orientation: landscape
@@ -108,6 +109,8 @@ robot_demos:
         - Human guidance
         - Agent memory
     - number: "02"
+      id: co01-in-context
+      nav_label: CO01 in context
       title: "CO01: In-Context Interactive Learning"
       orientation: landscape
       description: >-
@@ -121,6 +124,8 @@ robot_demos:
         - Teleoperation
         - Demonstrations
     - number: "03"
+      id: astra-jev
+      nav_label: Astra + Jev
       title: "Astra + Jev: Grasping a Yellow Block"
       orientation: landscape
       description: >-
@@ -134,7 +139,9 @@ robot_demos:
         - RGB-only
         - No depth
     - number: "04"
-      title: Dual-arm ball catching
+      id: dual-arm-ball-catching
+      nav_label: Ball catching
+      title: Dual-Arm Ball Catching
       orientation: landscape
       description: >-
         A real-robot demonstration of coordinated dual-arm interception and
@@ -143,10 +150,12 @@ robot_demos:
       video: videos/dual-arm-ball-catching.mp4
       status: Real robot video
       tags:
-        - Real robot
         - Dual-arm coordination
+        - Interception
     - number: "05"
-      title: Dual-arm teleoperation
+      id: dual-arm-teleoperation
+      nav_label: Teleoperation
+      title: Dual-Arm Teleoperation
       orientation: portrait
       description: >-
         A real-robot workspace for studying coordinated manipulation,
@@ -155,8 +164,8 @@ robot_demos:
       video: videos/teleoperation.mp4
       status: Real robot video
       tags:
-        - Real robot
         - Teleoperation
+        - Data collection
 
 publication:
   eyebrow: Selected publications
@@ -164,7 +173,9 @@ publication:
   - venue: RSS 2027
     year: '2027'
     status: Under review
+    id: drill
     title: Accelerating Robot Agents with Local Drilling
+    demo_url: robot-demos/#drill
     # No paper page or links while the paper is under anonymous review.
     cover_text: Drill
     conference_logo: media/rss-logo.png
@@ -200,6 +211,7 @@ publication:
     logo: media/coco-matrix-logo.png
     logo_alt: COCO Matrix
     teaser_video: videos/teasers/co01.mp4
+    demo_url: robot-demos/#co01-with-agent
     image_alt: 'Many forms of experience: a nine-panel montage of robot runs and human demonstrations from the CO01 film'
     summary: CO01 learns new tasks in context from demonstrations, its own attempts,
       and human guidance, without task-specific retraining. I led the work on human
@@ -235,11 +247,6 @@ publication:
     page: /publication/conference-paper
     year: '2025'
     image_alt: MTID procedure planning method overview
-  upcoming:
-    status: Coming soon
-    topic: Egocentric Object Detection
-    note: A new study on object detection from egocentric visual observations is currently
-      in preparation.
 
 hobbies:
   intro: >-
