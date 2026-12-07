@@ -1,0 +1,6 @@
+{{/* Replaces the theme breadcrumb: one link back to the section a paper or
+     news page belongs to. Shown where show_breadcrumb is set (cascaded from
+     the section's _index.md). */}}
+{{ with .Parent }}{{ if not .IsHome }}
+  <a class="detail-back" href="{{ .RelPermalink }}"><span aria-hidden="true">←</span> {{ .LinkTitle }}</a>
+{{ end }}{{ end }}

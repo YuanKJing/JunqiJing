@@ -1758,41 +1758,6 @@ video:focus-visible,
   cursor: pointer;
 }
 
-.publication-upcoming {
-  display: grid;
-  grid-template-columns: minmax(8rem, 0.28fr) minmax(0, 1fr);
-  gap: 2rem;
-  align-items: center;
-  margin-top: 1rem;
-  padding: 1.45rem 1.6rem;
-  border: 1px solid var(--line-strong);
-  border-left: 4px solid var(--accent);
-  border-radius: var(--radius-md);
-  background: var(--panel);
-  box-shadow: var(--shadow-soft);
-  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), border-color 180ms ease;
-}
-
-.publication-upcoming > span {
-  color: var(--accent-deep);
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
-.publication-upcoming h3 {
-  color: var(--ink);
-  font-size: 1.14rem;
-}
-
-.publication-upcoming p {
-  margin-top: 0.3rem !important;
-  color: var(--muted);
-  line-height: 1.5;
-}
-
 /* Real robot footage only. */
 .demos-chapter {
   background: var(--page-bg);
@@ -1820,18 +1785,14 @@ video:focus-visible,
 .experiences-chapter .honors-group-title,
 .publication-chapter .chapter-heading--after-photo,
 .publication-chapter .publication-card,
-.publication-chapter .publication-upcoming,
 .demos-chapter .chapter-heading,
+.demos-chapter .demo-index,
 .demos-chapter .demo-grid,
 .hobbies-chapter .hobbies-layout {
   width: calc(100% - clamp(2rem, 8vw, 8rem));
   max-width: 72rem;
   margin-right: auto;
   margin-left: auto;
-}
-
-.demos-chapter .demo-grid {
-  max-width: 60rem;
 }
 
 .demos-chapter .chapter-heading {
@@ -2847,8 +2808,7 @@ video:focus-visible,
   }
 
   .publication-card:hover,
-  .demo-card:hover,
-  .publication-upcoming:hover {
+  .demo-card:hover {
     border-color: #a9bcc1;
   }
 }
@@ -3289,28 +3249,50 @@ video:focus-visible,
     font-size: clamp(2.5rem, 12vw, 3.8rem);
   }
 
+  /* The logo sits beside the role; the description and advisor line then
+     run the full width instead of being squeezed into a narrow column. */
   .journey-item {
-    grid-template-columns: minmax(0, 1fr) clamp(5.5rem, 20vw, 8.5rem);
-    column-gap: 1rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem 1rem;
+    align-items: start;
+  }
+
+  .journey-copy {
+    display: contents;
+  }
+
+  .journey-heading {
+    grid-column: 1;
   }
 
   .journey-logos {
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.75rem;
+    grid-row: 2;
+    grid-column: 2;
+    align-self: center;
+    gap: 0.6rem;
+  }
+
+  .journey-copy .journey-description,
+  .journey-copy .journey-mentorship {
+    grid-column: 1 / -1;
+    margin-top: 0;
   }
 
   .journey-logo {
-    max-height: 4rem;
+    max-height: 3rem;
     flex: none;
   }
 
+  .journey-logo--wordmark {
+    width: 6.5rem;
+  }
+
   .journey-logo--seal {
-    width: 4rem;
+    width: 3rem;
   }
 
   .journey-logo--leap {
-    width: 5.5rem;
+    width: 4rem;
   }
 
   .publication-card {
@@ -3326,11 +3308,6 @@ video:focus-visible,
 
   .paper-figure {
     max-height: 9rem;
-  }
-
-  .publication-upcoming {
-    grid-template-columns: 1fr;
-    gap: 0.6rem;
   }
 
   .subsection-heading {
@@ -3797,4 +3774,311 @@ html.dark body.page-wrapper {
 .dark .home-hero__media,
 .dark .chapter-visual {
   border-color: var(--line);
+}
+
+/*
+ * Layout polish, December 2026.
+ */
+
+/* Phones: the portrait becomes a thumbnail beside the profile links, so the
+   biography starts on the first screen. */
+@media (max-width: 700px) {
+  .about-gallery {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.1rem;
+    justify-self: stretch;
+    width: 100%;
+    max-width: none;
+  }
+
+  .biography-portrait {
+    flex: none;
+    width: 6.75rem;
+    border-radius: 0.6rem;
+  }
+
+  .about-chapter .biography-socials {
+    flex: 1;
+    width: auto;
+    padding: 0;
+  }
+}
+
+/* Research directions: a compact row of three. */
+.about-research {
+  border-top: 1px solid var(--line);
+}
+
+.subsection-intro {
+  max-width: 62ch;
+  margin-top: 0.5rem !important;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.about-research .subsection-heading > a {
+  white-space: nowrap;
+}
+
+.about-research .research-areas {
+  background: var(--panel);
+}
+
+.about-research .research-area {
+  min-height: 0;
+  padding: clamp(1.35rem, 2.4vw, 2rem);
+}
+
+.about-research .research-area h3 {
+  margin-top: 1.15rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.research-area h3 abbr {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.62em;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.about-research .research-area > p {
+  margin-top: 0.7rem;
+  font-size: 0.97rem;
+}
+
+.about-research .research-area__tags {
+  padding-top: 1.1rem;
+}
+
+/* Experiences: a rail down the left of each timeline. It fills as the page
+   scrolls and lights each entry's node as it passes; without the script the
+   rail is simply drawn in full. */
+.journey-list {
+  --journey-rail: 1.9rem;
+  position: relative;
+  padding-left: var(--journey-rail);
+}
+
+.journey-list::before,
+.journey-list::after {
+  position: absolute;
+  top: 0;
+  left: 0.3rem;
+  width: 2px;
+  content: "";
+  transform: translateX(-50%);
+}
+
+.journey-list::before {
+  bottom: 0;
+  background: var(--line-strong);
+}
+
+.journey-list::after {
+  height: var(--journey-fill, 100%);
+  max-height: 100%;
+  border-radius: 0 0 2px 2px;
+  background: var(--sun);
+}
+
+.journey-node {
+  position: absolute;
+  /* Level with the date: the row's top padding plus half the date's line. */
+  top: 2.52rem;
+  left: calc(0.3rem - var(--journey-rail));
+  z-index: 1;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--page-bg);
+  transform: translate(-50%, -50%);
+  transition: border-color 260ms ease, background-color 260ms ease, box-shadow 260ms ease;
+}
+
+.journey-list:not(.is-tracking) .journey-node,
+.journey-item.is-reached .journey-node {
+  border-color: var(--sun);
+}
+
+.journey-item--current .journey-node {
+  border-color: var(--sun);
+  background: var(--sun);
+  box-shadow: 0 0 0 4px rgba(234, 169, 90, 0.24);
+}
+
+.journey-item--current::before {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .journey-list {
+    --journey-rail: 1.5rem;
+  }
+}
+
+/* Robot Demos: jump links under the heading. */
+.demo-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.demo-index a {
+  padding: 0.42rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  background: var(--panel);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.demo-index a:hover {
+  border-color: var(--accent-deep);
+  color: var(--accent-deep);
+}
+
+.demos-chapter .chapter-heading {
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.demo-card,
+.publication-card {
+  scroll-margin-top: 5.5rem;
+}
+
+.demo-group__paper {
+  display: inline-block;
+  margin-top: 0.7rem;
+  color: var(--accent-deep);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent-deep) 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.demo-group__paper:hover {
+  color: var(--ink);
+}
+
+/* A portrait clip in a landscape frame: its own poster, blurred, fills the
+   sides instead of flat bars. */
+.demo-media[style*="--demo-poster"]::before {
+  position: absolute;
+  inset: -12%;
+  content: "";
+  background: var(--demo-poster) center / cover no-repeat;
+  filter: blur(22px) brightness(0.72) saturate(1.1);
+}
+
+.demo-media[style*="--demo-poster"] .robot-video {
+  position: relative;
+  z-index: 1;
+}
+
+/* Publication: the card figure opens full size. */
+.paper-zoom {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.paper-zoom::after {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  content: "";
+  background:
+    rgba(13, 21, 25, 0.74)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7'/%3E%3C/svg%3E")
+    center / 0.85rem no-repeat;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.paper-zoom:hover::after,
+.paper-zoom:focus-visible::after {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .paper-zoom::after {
+    opacity: 0.85;
+  }
+}
+
+.figure-lightbox figure img {
+  background: #ffffff;
+}
+
+/* Paper and news pages: the link back to their section. */
+.detail-back {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  color: var(--accent-deep);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.detail-back:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* Hobbies: the photographs lead; the written part follows. */
+.hobbies-chapter .chapter-visual + .photo-wall {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.hobbies-chapter .photo-wall ~ .hobbies-layout {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+/* Rows and cards below the fold rise in as they are reached. The script
+   only hides what is off screen, and only when motion is welcome. */
+.reveal-pending {
+  opacity: 0;
+}
+
+.reveal-run {
+  animation: reveal-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@media print {
+  .reveal-pending {
+    opacity: 1;
+  }
 }
