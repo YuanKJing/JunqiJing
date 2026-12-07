@@ -65,6 +65,7 @@ robot_demos:
   drill:
     id: drill
     venue: RSS 2027
+    logo: media/rss-logo.png
     status: Under review
     title: "Drill: real-robot demos"
     intro: >-
