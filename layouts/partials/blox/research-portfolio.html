@@ -429,6 +429,11 @@
           <article id="{{ .id }}" class="demo-card demo-card--group" aria-labelledby="{{ .id }}-title">
             <header class="demo-group__header">
               <div class="publication-meta">
+                {{ $venue := .venue }}
+                {{ with .logo }}{{ with resources.Get . }}
+                  {{ $mark := .Resize "320x webp" }}
+                  <img class="demo-group__venue-logo" src="{{ $mark.RelPermalink }}" width="{{ $mark.Width }}" height="{{ $mark.Height }}" alt="{{ $venue }} conference logo" decoding="async">
+                {{ end }}{{ end }}
                 <p class="publication-venue">{{ .venue }}</p>
                 {{ with .status }}<span class="publication-status">{{ . }}</span>{{ end }}
               </div>
