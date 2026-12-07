@@ -163,7 +163,7 @@ publication:
   - venue: RSS 2027
     year: '2027'
     status: Under review
-    title: 'Not Every Trial Deserves a Token: Accelerating Robot Agents with Local Drilling'
+    title: Accelerating Robot Agents with Local Drilling
     # No paper page or links while the paper is under anonymous review.
     cover_text: Drill
     conference_logo: media/rss-logo.png
