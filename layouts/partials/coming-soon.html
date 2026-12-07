@@ -1,0 +1,17 @@
+{{/*
+  "More coming soon" with a slow wave running through the letters, after the
+  split-text effects in react-bits (DavidHDev/react-bits): every character is
+  its own span with an index, and one CSS animation, delayed by that index,
+  lifts and tints it in turn. Screen readers get the plain sentence.
+  Usage: {{ partial "coming-soon.html" "More coming soon" }}
+*/}}
+{{ $text := . | default "More coming soon" }}
+<p class="coming-soon" aria-label="{{ $text }}">
+  <span class="coming-soon__pulse" aria-hidden="true"></span>
+  <span class="coming-soon__text" aria-hidden="true">
+    {{- range $i, $char := split $text "" -}}
+      <span class="coming-soon__char" style="--i: {{ $i }}">{{ if eq $char " " }}&nbsp;{{ else }}{{ $char }}{{ end }}</span>
+    {{- end -}}
+  </span>
+  <span class="coming-soon__dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span>
+</p>
