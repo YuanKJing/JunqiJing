@@ -58,36 +58,58 @@ robot_demos:
   intro: >-
     From teleoperated demonstrations to model-driven manipulation: a look at
     real-world robot interaction, data collection, and coordinated control.
-  # One card holding the real-robot demos of the Drill paper (RSS 2027,
-  # under review). The first video spans the card; the others sit below it.
+  # One card holding the real-robot demos of the Drill paper (under review):
+  # a 3 x 2 grid, dexterous hand first, then the Piper arms.
   drill:
     id: drill
-    venue: RSS 2027
-    logo: media/rss-logo.png
     status: Under review
     title: "Drill: Real-Robot Demos"
     nav_label: Drill
     paper_url: publication/#paper-drill
     intro: >-
-      Coding agents learn long, multi-stage manipulation programs from a few
-      demonstrations, then fix each failure at the smallest scope that can
-      fix it. All three runs are real robots at real-time speed.
+      Coding agents write long manipulation programs from a few demonstrations,
+      then fix each failure at the smallest scope that can fix it. Six
+      real-robot tasks: three with a Sharpa dexterous hand, then three with
+      Piper arms. Each clip is sped up, with its speed shown on screen.
     videos:
-      - title: Dual-Arm Long-Horizon Tower of Hanoi
+      - title: Cola Can from Between the Bottles
         text: >-
-          A harder, longer version of the puzzle: two arms work together to
-          move every disc to its target peg in the right order.
-        video: videos/drill/dual-arm-hanoi.mp4
-        poster: images/demos/drill-dual-arm-hanoi.jpg
-        wide: true
-      - title: Single-Arm Tower of Hanoi
-        text: One arm rebuilds the tower on another peg, disc by disc, without breaking the rules.
-        video: videos/drill/single-arm-hanoi.mp4
-        poster: images/demos/drill-single-arm-hanoi.jpg
-      - title: Building from a Goal Image
-        text: Given a picture of the target, the arm stacks the blocks into the matching shape.
-        video: videos/drill/goal-image-blocks.mp4
-        poster: images/demos/drill-goal-image-blocks.jpg
+          The first try stops short and the second tips the can over. Once an
+          operator stands it back up, the agent measures again and the third
+          try lands it in the box.
+        video: videos/drill/cola-can.mp4
+        poster: images/demos/drill-cola-can.jpg
+      - title: Clear Tea Bottle into a Box
+        text: >-
+          The first hand type backs off twice before closing. The agent switches
+          to a tripod grasp, and the bottle goes in.
+        video: videos/drill/tea-bottle.mp4
+        poster: images/demos/drill-tea-bottle.jpg
+      - title: Pill Bottle into a Box
+        text: >-
+          The hand stops just short and never closes. The agent changes the hand
+          type and grips higher, and the retry places the bottle.
+        video: videos/drill/pill-bottle.mp4
+        poster: images/demos/drill-pill-bottle.jpg
+      - title: Two-Arm Tower of Hanoi
+        text: >-
+          Two arms share a seven-move program. This clip follows one move
+          through its stages, each ending with a check the agent wrote.
+        video: videos/drill/two-arm-hanoi.mp4
+        poster: images/demos/drill-two-arm-hanoi.jpg
+      - title: One-Arm Ring Tower
+        text: >-
+          The green ring slips off, so the agent fixes that step and resumes
+          there. The blue ring takes four grasps, using a retry the agent wrote
+          into the program.
+        video: videos/drill/one-arm-ring-tower.mp4
+        poster: images/demos/drill-one-arm-ring-tower.jpg
+      - title: Folding a Towel
+        text: >-
+          The first fold is refused because the far edge is out of reach. The
+          agent patches only that stage, and the retry folds the towel.
+        video: videos/drill/towel-fold.mp4
+        poster: images/demos/drill-towel-fold.jpg
   items:
     - number: "01"
       id: co01-with-agent
@@ -170,18 +192,12 @@ robot_demos:
 publication:
   eyebrow: Selected publications
   items:
-  - venue: RSS 2027
-    year: '2027'
-    status: Under review
+  - status: Under review
     id: drill
     title: Accelerating Robot Agents with Local Drilling
     demo_url: robot-demos/#drill
-    # No paper page or links while the paper is under anonymous review.
+    # No venue, logo, paper page or links while the paper is under anonymous review.
     cover_text: Drill
-    conference_logo: media/rss-logo.png
-    conference_logo_width: 640
-    conference_logo_height: 197
-    conference_logo_class: rss
     summary: >-
       Drill helps coding agents learn long, multi-stage robot tasks faster.
       Programs learned from a few demos are split into checked phases, and

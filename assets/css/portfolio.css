@@ -1475,14 +1475,6 @@ video:focus-visible,
   top: 0.75rem;
 }
 
-.paper-conference-mark--rss {
-  width: min(8.5rem, calc(100% - 2rem));
-}
-
-.paper-conference-mark--rss img {
-  border-radius: 0.2rem;
-}
-
 /*
  * Cover for a paper with no figure yet: the method's name in Shrikhand,
  * a heavy slanted display face, over an offset shadow copy of itself.
@@ -2615,23 +2607,12 @@ video:focus-visible,
   }
 }
 
-/* Robot Demos: one card holding a paper's demos, the first spanning it. */
+/* Robot Demos: one card holding a paper's demos in a grid three across. */
 .demo-grid .demo-card--group {
   display: block;
   grid-column: 1 / -1;
   padding: clamp(1.25rem, 2.8vw, 2rem);
   background: var(--panel);
-}
-
-.demo-group__venue-logo {
-  width: auto;
-  height: 2rem;
-  border-radius: 0.2rem;
-}
-
-.dark .demo-group__venue-logo {
-  padding: 0.15rem;
-  background: var(--logo-plate);
 }
 
 .demo-group__header h3 {
@@ -2652,18 +2633,14 @@ video:focus-visible,
 
 .demo-group__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 2.2vw, 1.5rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.4rem, 2.6vw, 1.9rem) clamp(1rem, 1.8vw, 1.35rem);
   margin-top: clamp(1.1rem, 2.4vw, 1.6rem);
 }
 
 .demo-group__item {
   min-width: 0;
   margin: 0;
-}
-
-.demo-group__item--wide {
-  grid-column: 1 / -1;
 }
 
 .demo-group__item .demo-media {
@@ -2683,10 +2660,6 @@ video:focus-visible,
   line-height: 1.25;
 }
 
-.demo-group__item--wide h4 {
-  font-size: 1.25rem;
-}
-
 .demo-group__item figcaption p {
   margin-top: 0.3rem !important;
   color: var(--muted);
@@ -2694,7 +2667,13 @@ video:focus-visible,
   line-height: 1.55;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1000px) {
+  .demo-group__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
   .demo-group__grid {
     grid-template-columns: 1fr;
   }

@@ -324,7 +324,7 @@
                 <img src="{{ $brandLogo.RelPermalink }}" width="{{ $brandLogo.Width }}" height="{{ $brandLogo.Height }}" alt="" aria-hidden="true" decoding="async">
               </div>
             {{ end }}
-          {{ else }}
+          {{ else if $publication.venue }}
           {{ $conferenceLogo := $iclrLogo }}
           {{ with $publication.conference_logo }}{{ $conferenceLogo = resources.Get . }}{{ end }}
           {{ with $conferenceLogo }}
@@ -338,7 +338,7 @@
 
         <div class="publication-copy">
           <div class="publication-meta">
-            <p class="publication-venue">{{ $publication.venue }}</p>
+            {{ with $publication.venue }}<p class="publication-venue">{{ . }}</p>{{ end }}
             {{ with $publication.status }}<span class="publication-status">{{ . }}</span>{{ end }}
           </div>
           <h3>{{ with $paperPage }}<a href="{{ .RelPermalink }}">{{ $publication.title }}</a>{{ else }}{{ $publication.title }}{{ end }}</h3>
@@ -425,12 +425,7 @@
           <article id="{{ .id }}" class="demo-card demo-card--group" aria-labelledby="{{ .id }}-title">
             <header class="demo-group__header">
               <div class="publication-meta">
-                {{ $venue := .venue }}
-                {{ with .logo }}{{ with resources.Get . }}
-                  {{ $mark := .Resize "320x webp" }}
-                  <img class="demo-group__venue-logo" src="{{ $mark.RelPermalink }}" width="{{ $mark.Width }}" height="{{ $mark.Height }}" alt="{{ $venue }} conference logo" decoding="async">
-                {{ end }}{{ end }}
-                <p class="publication-venue">{{ .venue }}</p>
+                {{ with .venue }}<p class="publication-venue">{{ . }}</p>{{ end }}
                 {{ with .status }}<span class="publication-status">{{ . }}</span>{{ end }}
               </div>
               <h3 id="{{ .id }}-title">{{ .title }}</h3>
@@ -438,8 +433,8 @@
               {{ with .paper_url }}<a class="demo-group__paper" href="{{ . | relURL }}">About the paper <span aria-hidden="true">→</span></a>{{ end }}
             </header>
             <div class="demo-group__grid">
-              {{ range $i, $clip := .videos }}
-                <figure class="demo-group__item{{ if $clip.wide }} demo-group__item--wide{{ end }}">
+              {{ range $clip := .videos }}
+                <figure class="demo-group__item">
                   <div class="demo-media">
                     <video
                       class="robot-video"
@@ -454,7 +449,6 @@
                       <source src="{{ $clip.video | relURL }}" type="video/mp4">
                       Your browser does not support embedded video.
                     </video>
-                    <span class="demo-number">Task {{ add $i 1 }}</span>
                   </div>
                   <figcaption>
                     <h4>{{ $clip.title }}</h4>
