@@ -197,7 +197,8 @@ publication:
     title: Accelerating Robot Agents with Local Drilling
     demo_url: robot-demos/#drill
     # No venue, logo, paper page or links while the paper is under anonymous review.
-    cover_text: Drill
+    cover_logo: media/drill-logo.svg
+    cover_alt: Drill
     summary: >-
       Drill helps coding agents learn long, multi-stage robot tasks faster.
       Programs learned from a few demos are split into checked phases, and

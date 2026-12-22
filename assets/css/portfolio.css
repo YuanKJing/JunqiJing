@@ -1512,6 +1512,16 @@ video:focus-visible,
   transform: translate(0.06em, 0.07em);
 }
 
+/* The method's own logo as the cover; with no conference mark above it, it sits centred. */
+.paper-cover__logo {
+  width: min(12.5rem, 82%);
+  height: auto;
+}
+
+.paper-visual.paper-visual--logo {
+  padding-block: 1.25rem;
+}
+
 .paper-conference-mark--brand {
   width: min(11rem, calc(100% - 2rem));
 }

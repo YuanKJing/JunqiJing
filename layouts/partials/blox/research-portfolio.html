@@ -287,7 +287,10 @@
           {{ $bib = .Resources.GetMatch "cite.bib" }}
         {{ end }}
       <article class="publication-card" id="paper-{{ $publication.id | default $slug }}">
-        <div class="paper-visual">
+        <div class="paper-visual{{ if and $publication.cover_logo (not $publication.venue) }} paper-visual--logo{{ end }}">
+          {{ with $publication.cover_logo }}{{ with resources.Get . }}
+            <img class="paper-cover__logo" src="{{ .RelPermalink }}" width="415" height="180" alt="{{ $publication.cover_alt }}" decoding="async">
+          {{ end }}{{ end }}
           {{ with $publication.cover_text }}
             <div class="paper-cover" role="img" aria-label="{{ . }}">
               <span class="paper-cover__word" data-text="{{ . }}">{{ . }}</span>
