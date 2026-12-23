@@ -287,7 +287,7 @@
           {{ $bib = .Resources.GetMatch "cite.bib" }}
         {{ end }}
       <article class="publication-card" id="paper-{{ $publication.id | default $slug }}">
-        <div class="paper-visual{{ if and $publication.cover_logo (not $publication.venue) }} paper-visual--logo{{ end }}">
+        <div class="paper-visual{{ if not (or $publication.venue $publication.logo) }} paper-visual--logo{{ end }}">
           {{ with $publication.cover_logo }}{{ with resources.Get . }}
             <img class="paper-cover__logo" src="{{ .RelPermalink }}" width="415" height="180" alt="{{ $publication.cover_alt }}" decoding="async">
           {{ end }}{{ end }}
@@ -340,14 +340,16 @@
         </div>
 
         <div class="publication-copy">
+          {{ if or $publication.venue $publication.status }}
           <div class="publication-meta">
             {{ with $publication.venue }}<p class="publication-venue">{{ . }}</p>{{ end }}
             {{ with $publication.status }}<span class="publication-status">{{ . }}</span>{{ end }}
           </div>
+          {{ end }}
           <h3>{{ with $paperPage }}<a href="{{ .RelPermalink }}">{{ $publication.title }}</a>{{ else }}{{ $publication.title }}{{ end }}</h3>
           {{ with $paperPage }}{{ with .Params.authors }}
             <p class="publication-authors">
-              {{ range $index, $author := . }}{{ if $index }} · {{ end }}{{ if eq $author "admin" }}<strong>Junqi Jing</strong>{{ else }}{{ $author }}{{ end }}{{ end }}
+              {{ range $index, $author := ($publication.authors_short | default .) }}{{ if $index }} · {{ end }}{{ if eq $author "admin" }}<strong>Junqi Jing</strong>{{ else }}{{ $author }}{{ end }}{{ end }}
               {{ with $publication.contributor_credit }} <strong class="publication-contributor-credit">{{ . }}</strong>{{ end }}
             </p>
           {{ end }}{{ end }}
