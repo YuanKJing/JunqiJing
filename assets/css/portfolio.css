@@ -1512,12 +1512,13 @@ video:focus-visible,
   transform: translate(0.06em, 0.07em);
 }
 
-/* The method's own logo as the cover; with no conference mark above it, it sits centred. */
+/* The method's own logo as the cover. */
 .paper-cover__logo {
   width: min(12.5rem, 82%);
   height: auto;
 }
 
+/* No conference or brand mark on the card: centre whatever is in the panel. */
 .paper-visual.paper-visual--logo {
   padding-block: 1.25rem;
 }
@@ -3297,6 +3298,11 @@ video:focus-visible,
 
   .paper-figure {
     max-height: 9rem;
+  }
+
+  /* Covers with a preview clip fill the panel, so their buttons sit on the picture. */
+  .paper-media .paper-figure {
+    max-height: 12rem;
   }
 
   .subsection-heading {

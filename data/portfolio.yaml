@@ -206,6 +206,35 @@ publication:
       each failure is fixed at the smallest scope that can fix it instead of
       replaying the whole run.
     coming_soon: More coming soon
+  - page: /publication/xsteer
+    venue: Tech Report
+    year: '2026'
+    title: 'XSteer: A Benchmark for Robot Policy Steerability'
+    # 32 authors: the card shows a short list, the paper's page shows them all.
+    authors_short: [He-Yang Xu, Pingyue Sheng, …, admin, …, Weikang Wan, Yuxiang Gao, Mengdi Xu]
+    logo: media/coco-matrix-logo.png
+    logo_alt: COCO Matrix
+    teaser_video: videos/teasers/xsteer.mp4
+    image_alt: 'XSteer wordmark over a wall of benchmark tasks and human demonstrations'
+    summary: XSteer measures whether robot policies follow the guidance they are given,
+      by telling (Instruct), showing (Imitate), and letting them retry (Iterate),
+      across 2,000+ tasks and five robot types.
+    paper_url: https://xsteerbench.github.io/XSteer_Paper.pdf
+    project_url: https://xsteerbench.github.io/
+    code_url: https://github.com/CoCoMatrix/XSteer
+  - page: /publication/dexfly
+    venue: Tech Report
+    year: '2026'
+    title: 'DexFly: Learning Interaction-Centric Dexterous Control with Sparse Prompts'
+    logo: media/coco-matrix-logo.png
+    logo_alt: COCO Matrix
+    teaser_video: videos/teasers/dexfly.mp4
+    image_alt: 'Two robot hands screwing in a glowing light bulb under the DexFly logo'
+    summary: DexFly lets people, grasp planners, and AI agents control a dexterous hand
+      with sparse grasp prompts. They guide the wrist, and one learned policy adapts
+      all 22 finger joints from touch and joint motion.
+    project_url: https://ruoqu.cc/dexfly/
+    code_url: https://github.com/gcfy63821/dexfly-code
   - page: /publication/lff-bench
     venue: CVPR 2027
     year: '2027'
@@ -238,9 +267,7 @@ publication:
     blog_url: https://www.ccmtrx.com/research/co01/
     wechat_url: https://mp.weixin.qq.com/s/7sa98ZEFRklpNy6oIkU1aw
   - page: /publication/q-physjepa
-    venue: ICLR 2027
-    year: '2027'
-    status: Under review
+    year: '2026'
     title: 'Q-PhysJEPA: Query-Conditioned Physical Abstraction for JEPA World Models'
     image_alt: 'Q-PhysJEPA Figure 1: task queries reweight interaction history before compression
       to preserve task-relevant physical evidence'

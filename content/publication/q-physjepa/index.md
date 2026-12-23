@@ -9,9 +9,7 @@ authors:
 date: '2026-09-15'
 publishDate: '2026-09-15'
 publication_types:
-- paper-conference
-publication: ICLR 2027 (under review)
-publication_short: ICLR 2027 (under review)
+- article
 abstract: Q-PhysJEPA introduces task queries before low-dimensional history compression in a
   joint-embedding predictive architecture. Visual, proprioceptive, and action histories are
   aggregated into evidence slots, reweighted through query-conditioned gating, and compressed
@@ -34,5 +32,3 @@ image:
   focal_point: center
   preview_only: false
 ---
-
-Submitted to ICLR 2027. **Under review.**

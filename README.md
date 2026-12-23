@@ -112,6 +112,10 @@ files.
 
 Add a page bundle under `content/publication/` with author metadata and a `featured.jpg` figure. Add its page path, venue, year, summary, and resource links to `publication.items` in `data/portfolio.yaml`, newest first. Set `status: Under review` for submissions; omit it for accepted papers. Cards share the same layout and display only available resource links.
 
+`authors_short` shortens a long author list on the card only, and `teaser_video`
+adds a muted clip that plays over the cover on hover. A card without a `venue`
+or `logo` shows no mark.
+
 ## Prepare phone or MOV footage
 
 This command bakes orientation into the pixels, removes rotation metadata,
@@ -154,3 +158,8 @@ Pushing to `main` runs the GitHub Pages workflow in
 - CVPR mark: official conference navigation logo, https://cvpr.thecvf.com/static/core/img/cvpr-navbar-logo.svg.
 - `conference_logo` overrides the default ICLR mark for a publication card.
 - LFF-Bench intentionally has an empty author list and is labeled CVPR 2027 (under review). Its OpenReview link is retained; no PDF link is advertised before one is available on the submission page.
+
+### XSteer and DexFly publication assets
+
+- XSteer cover: the task wall from https://xsteerbench.github.io/ (`cover_poster.jpg`) with the wordmark redrawn in the film's typeface. The preview clip is cut from the project film.
+- DexFly cover and preview clip: cut from the project film at https://ruoqu.cc/dexfly/; the cover is its closing shot.
