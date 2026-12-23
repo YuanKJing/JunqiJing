@@ -286,7 +286,7 @@
           {{ $abstract = .Params.abstract }}
           {{ $bib = .Resources.GetMatch "cite.bib" }}
         {{ end }}
-      <article class="publication-card{{ if $publication.cover_wall }} publication-card--feature{{ end }}" id="paper-{{ $publication.id | default $slug }}">
+      <article class="publication-card" id="paper-{{ $publication.id | default $slug }}">
         {{ with $publication.cover_wall }}
         {{ partial "drill-cover.html" (dict "video" .video "poster" .poster "alt" $publication.cover_alt) }}
         {{ else }}
@@ -350,7 +350,7 @@
             {{ with $publication.status }}<span class="publication-status">{{ . }}</span>{{ end }}
           </div>
           {{ end }}
-          <h3>{{ with $paperPage }}<a href="{{ .RelPermalink }}">{{ $publication.title }}</a>{{ else }}{{ $publication.title }}{{ end }}{{ with $publication.subtitle }} <span class="publication-subtitle">{{ . }}</span>{{ end }}</h3>
+          <h3>{{ with $paperPage }}<a href="{{ .RelPermalink }}">{{ $publication.title }}</a>{{ else }}{{ with $publication.subtitle }}<span class="publication-title">{{ $publication.title }}:</span> <span class="publication-subtitle">{{ . }}</span>{{ else }}{{ $publication.title }}{{ end }}{{ end }}</h3>
           {{/* A paper without its own page lists its authors in the data file. */}}
           {{ with $publication.authors }}
             <p class="publication-authors">
