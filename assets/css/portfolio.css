@@ -1518,20 +1518,8 @@ video:focus-visible,
   height: auto;
 }
 
-/*
- * Feature card: the same size and type as every other card. Only the surface
- * differs: the cover runs to the card's edges, and the wordmark's own colours,
- * teal to violet, return in the outline and the first button.
- */
-.publication-card--feature {
-  border: 2px solid transparent;
-  background:
-    linear-gradient(var(--panel), var(--panel)) padding-box,
-    linear-gradient(115deg, #11b8a4, #2e8cf2 34%, #5f5cf3 62%, #a045e9) border-box;
-  box-shadow: 0 16px 40px rgba(62, 52, 160, 0.16);
-}
-
-.publication-card--feature .paper-visual.paper-visual--wall {
+/* The Drill cover: its clips run to the card's edges. The card itself is plain. */
+.publication-card .paper-visual.paper-visual--wall {
   container-type: size;
   padding: 0;
   overflow: hidden;
@@ -1667,9 +1655,13 @@ video:focus-visible,
   display: none;
 }
 
+/* The subtitle follows the title on its line, or moves whole to the next one. */
+.publication-title,
 .publication-subtitle {
-  display: block;
-  margin-top: 0.15rem;
+  display: inline-block;
+}
+
+.publication-subtitle {
   color: var(--ink-soft);
   font-size: 0.72em;
   font-weight: 500;
@@ -1692,12 +1684,16 @@ video:focus-visible,
   vertical-align: 0.12em;
 }
 
-/* The gap sits after the last name, so the key starts flush when it wraps. */
-.publication-author:has(+ .publication-marks) {
-  margin-right: 0.6rem;
+/* A status on its own takes the height of a venue line. */
+.publication-status:only-child {
+  margin-block: -0.1rem;
+  padding-block: 0.12rem;
 }
 
+/* The key to the marks shows only where it fits after the last name. */
 .publication-marks {
+  display: none;
+  margin-left: 0.6rem;
   font-size: 0.82rem;
   white-space: nowrap;
 }
@@ -1706,19 +1702,14 @@ video:focus-visible,
   margin-left: 0.5rem;
 }
 
+@media (min-width: 1440px) {
+  .publication-marks {
+    display: inline;
+  }
+}
+
 .publication-marks sup {
   margin: 0 0.2em 0 0;
-}
-
-.publication-card--feature .publication-actions a:first-child {
-  border-color: transparent;
-  color: #fff;
-  background: linear-gradient(100deg, #1f63d6, #7a3fe6) border-box;
-}
-
-.publication-card--feature .publication-actions a:first-child:hover {
-  color: #fff;
-  background: linear-gradient(100deg, #1a53b5, #6630c9) border-box;
 }
 
 /* No conference or brand mark on the card: centre whatever is in the panel. */
@@ -3014,10 +3005,6 @@ video:focus-visible,
   .demo-card:hover {
     border-color: #a9bcc1;
   }
-
-  .publication-card--feature:hover {
-    border-color: transparent;
-  }
 }
 
 @media (min-width: 1024px) {
@@ -3506,7 +3493,7 @@ video:focus-visible,
     grid-template-columns: 1fr;
   }
 
-  .publication-card--feature .paper-visual.paper-visual--wall {
+  .publication-card .paper-visual.paper-visual--wall {
     aspect-ratio: 5 / 4;
   }
 
