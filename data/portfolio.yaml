@@ -218,10 +218,8 @@ publication:
       poster: media/drill-wall.webp
     cover_alt: Drill
     summary: >-
-      Drill helps coding agents learn long, multi-stage robot tasks faster.
-      Programs learned from a few demos are split into checked phases, and
-      each failure is fixed at the smallest scope that can fix it instead of
-      replaying the whole run.
+      Drill helps coding agents learn long robot tasks faster by fixing
+      failures at the smallest scope.
     coming_soon: More coming soon
   - page: /publication/xsteer
     venue: Tech Report

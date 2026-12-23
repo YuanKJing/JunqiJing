@@ -355,8 +355,8 @@
           {{ with $publication.authors }}
             <p class="publication-authors">
               {{ $last := sub (len .) 1 }}{{ range $index, $author := . }}{{ if $index }} {{ end }}<span class="publication-author">{{ if $author.me }}<strong>{{ $author.name }}</strong>{{ else }}{{ $author.name }}{{ end }}{{ with $author.mark }}<sup aria-label="{{ if eq . "*" }}equal contribution{{ else }}corresponding author{{ end }}">{{ . }}</sup>{{ end }}{{ if lt $index $last }} ·{{ end }}</span>{{ end }}
+              <span class="publication-marks"><span><sup aria-hidden="true">*</sup>Equal contribution</span> <span><sup aria-hidden="true">†</sup>Corresponding authors</span></span>
             </p>
-            <p class="publication-marks"><span><sup aria-hidden="true">*</sup>Equal contribution</span> <span><sup aria-hidden="true">†</sup>Corresponding authors</span></p>
           {{ end }}
           {{ with $paperPage }}{{ with .Params.authors }}
             <p class="publication-authors">
@@ -377,9 +377,11 @@
             {{ with $abstract }}<button type="button" class="paper-toggle" aria-expanded="false" aria-controls="abstract-{{ $slug }}">Abstract</button>{{ end }}
             {{ with $bib }}<button type="button" class="paper-toggle" aria-expanded="false" aria-controls="bibtex-{{ $slug }}">BibTeX</button>{{ end }}
             {{ with $paperPage }}<a href="{{ .RelPermalink }}">Details</a>{{ end }}
+            {{ with $publication.coming_soon }}{{ partial "coming-soon.html" . }}{{ end }}
           </nav>
-          {{ end }}
+          {{ else }}
           {{ with $publication.coming_soon }}{{ partial "coming-soon.html" . }}{{ end }}
+          {{ end }}
           {{ with $abstract }}
             <div class="paper-panel" id="abstract-{{ $slug }}" hidden>
               <p>{{ . | markdownify }}</p>
