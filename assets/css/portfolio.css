@@ -1518,6 +1518,215 @@ video:focus-visible,
   height: auto;
 }
 
+/*
+ * Feature card: the cover runs to the card's edges, and the wordmark's own
+ * colours, teal to violet, return in the outline and the first button.
+ */
+.publication-card--feature {
+  grid-template-columns: minmax(0, 0.74fr) minmax(0, 1fr);
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--panel), var(--panel)) padding-box,
+    linear-gradient(115deg, #11b8a4, #2e8cf2 34%, #5f5cf3 62%, #a045e9) border-box;
+  box-shadow: 0 22px 54px rgba(62, 52, 160, 0.17);
+}
+
+.publication-card--feature .paper-visual.paper-visual--wall {
+  container-type: size;
+  min-height: 23rem;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #151247;
+}
+
+.wall-video {
+  position: absolute;
+  inset: -1px;
+  width: auto;
+  min-width: calc(100% + 2px); /* the theme caps every video at 100% */
+  height: calc(100% + 2px);
+  object-fit: cover;
+}
+
+.drill-mark {
+  position: relative;
+  width: min(60cqw, 46cqh);
+  height: auto;
+  overflow: visible;
+}
+
+.drill-mark .s {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 30;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.drill-mark .dot {
+  fill: #fff;
+}
+
+.drill-mark .tok {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.drill-mark .ltr {
+  transform-origin: 0 191px;
+}
+
+.drill-mark.is-waiting .s {
+  stroke: #cfd5ee;
+}
+
+.drill-mark.is-waiting .dot {
+  fill: #8d95bd;
+}
+
+.drill-mark.is-waiting .hop {
+  opacity: 0;
+}
+
+.drill-mark .l1 { --at: 0.3s; }
+.drill-mark .l2 { --at: 0.6s; }
+.drill-mark .l3 { --at: 0.9s; }
+.drill-mark .l4 { --at: 0.97s; }
+.drill-mark .l5 { --at: 1.04s; }
+.drill-mark.is-hopping .s { animation: drill-tint 0.26s ease-out var(--at) both; }
+.drill-mark.is-hopping .dot { animation: drill-dot 0.26s ease-out var(--at) both; }
+.drill-mark.is-hopping .ltr { animation: drill-press 0.34s ease-out var(--at) both; }
+.drill-mark.is-hopping .hop { animation: drill-hop-x 1.06s linear 0.1s both, drill-in 0.1s linear 0.1s both; }
+.drill-mark.is-hopping .tok { animation: drill-hop-y 1.06s 0.1s both; }
+
+@keyframes drill-tint { from { stroke: #cfd5ee; } to { stroke: var(--c); } }
+@keyframes drill-dot { from { fill: #8d95bd; } to { fill: #fff; } }
+@keyframes drill-press { 0%, 100% { transform: none; } 28% { transform: scaleY(0.94); } }
+@keyframes drill-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Sideways at a steady pace; up and down on true parabolas. */
+@keyframes drill-hop-x {
+  0% { transform: translateX(-300px); }
+  18.9% { transform: translateX(-245px); }
+  47.2% { transform: translateX(-82px); }
+  75.5%, 100% { transform: none; }
+}
+
+@keyframes drill-hop-y {
+  0% { transform: translateY(-64px); animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333); }
+  18.9% { transform: translateY(-40px); animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1); }
+  29.2% { transform: translateY(-64.4px); animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333); }
+  47.2% { transform: translateY(10px); animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1); }
+  62.1% { transform: translateY(-39.1px); animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333); }
+  75.5% { transform: translateY(0); animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1); }
+  87.7% { transform: translateY(-14px); animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333); }
+  100% { transform: translateY(0); }
+}
+
+.wall-toggle {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(21, 18, 71, 0.72);
+  cursor: pointer;
+}
+
+.wall-toggle[hidden] {
+  display: none;
+}
+
+.wall-toggle:hover {
+  background: #151247;
+}
+
+.wall-toggle svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wall-toggle__play {
+  fill: currentColor;
+  stroke-width: 1.5;
+}
+
+.wall-toggle[aria-pressed="false"] .wall-toggle__play,
+.wall-toggle[aria-pressed="true"] .wall-toggle__pause {
+  display: none;
+}
+
+.publication-card--feature .publication-copy {
+  justify-content: center;
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+}
+
+.publication-card--feature .publication-copy h3 {
+  font-size: clamp(1.6rem, 2.7vw, 2.15rem);
+  line-height: 1.12;
+}
+
+.publication-subtitle {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+  font-size: 0.62em;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.publication-author {
+  white-space: nowrap;
+}
+
+.publication-authors sup,
+.publication-marks sup {
+  position: static;
+  margin-left: 0.06em;
+  color: var(--ink);
+  font-size: 0.95em;
+  font-weight: 700;
+  line-height: 0;
+  vertical-align: 0.12em;
+}
+
+.publication-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1rem;
+  margin-top: 0.3rem !important;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.publication-marks sup {
+  margin: 0 0.2em 0 0;
+}
+
+.publication-card--feature .publication-actions a:first-child {
+  border-color: transparent;
+  color: #fff;
+  background: linear-gradient(100deg, #1f63d6, #7a3fe6) border-box;
+}
+
+.publication-card--feature .publication-actions a:first-child:hover {
+  color: #fff;
+  background: linear-gradient(100deg, #1a53b5, #6630c9) border-box;
+}
+
 /* No conference or brand mark on the card: centre whatever is in the panel. */
 .paper-visual.paper-visual--logo {
   padding-block: 1.25rem;
@@ -2801,6 +3010,10 @@ video:focus-visible,
   .demo-card:hover {
     border-color: #a9bcc1;
   }
+
+  .publication-card--feature:hover {
+    border-color: transparent;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -3285,8 +3498,14 @@ video:focus-visible,
     width: 4rem;
   }
 
-  .publication-card {
+  .publication-card,
+  .publication-card--feature {
     grid-template-columns: 1fr;
+  }
+
+  .publication-card--feature .paper-visual.paper-visual--wall {
+    min-height: 0;
+    aspect-ratio: 1;
   }
 
   .paper-visual {

@@ -194,11 +194,28 @@ publication:
   items:
   - status: Under review
     id: drill
-    title: Accelerating Robot Agents with Local Drilling
+    title: Not Every Trial Deserves a Token
+    subtitle: Accelerating Robot Agents with Local Drilling
+    # Same order and marks as the project page.
+    authors:
+      - { name: Junqi Jing, mark: '*', me: true }
+      - { name: Yuyang Wang, mark: '*' }
+      - { name: Mingyuan Jia, mark: '*' }
+      - { name: Yuxiang Xie }
+      - { name: Ruoqu Chen }
+      - { name: Liangliang }
+      - { name: Pingyue Sheng }
+      - { name: Jiaxin Fang }
+      - { name: Xiaoyan Cong }
+      - { name: Weikang Wan, mark: '†' }
+      - { name: Mengdi Xu, mark: '†' }
+      - { name: Yuxiang Gao, mark: '†' }
     demo_url: robot-demos/#drill
     project_url: https://yuankjing.github.io/Drill/
     # No venue, paper or OpenReview link here for now.
-    cover_logo: media/drill-logo.svg
+    cover_wall:
+      video: videos/teasers/drill.mp4
+      poster: media/drill-wall.webp
     cover_alt: Drill
     summary: >-
       Drill helps coding agents learn long, multi-stage robot tasks faster.

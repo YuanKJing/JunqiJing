@@ -123,6 +123,40 @@
       }
     });
 
+    // The Drill cover: its wall of clips plays only while it is on screen, and
+    // the token crosses the wordmark once when the card arrives, then again
+    // whenever the pointer enters. The button pauses the wall for good.
+    document.querySelectorAll("[data-wall]").forEach((cover) => {
+      const clips = cover.querySelector(".wall-video");
+      const mark = cover.querySelector(".drill-mark");
+      const toggle = cover.querySelector(".wall-toggle");
+      if (!clips || !mark || !toggle) return;
+      let paused = reduceMotion || saveData;
+      let onScreen = false;
+      const update = () => {
+        if (onScreen && !paused) clips.play().catch(() => {}); else clips.pause();
+        toggle.setAttribute("aria-pressed", String(paused));
+        toggle.setAttribute("aria-label", paused ? "Play the video wall" : "Pause the video wall");
+      };
+      toggle.hidden = false;
+      toggle.addEventListener("click", () => { paused = !paused; update(); });
+      const hop = () => {
+        if (reduceMotion) return;
+        mark.classList.remove("is-waiting", "is-hopping");
+        void mark.getBoundingClientRect();
+        mark.classList.add("is-hopping");
+      };
+      if (!reduceMotion) mark.classList.add("is-waiting");
+      let arrived = false;
+      new IntersectionObserver(([entry]) => {
+        onScreen = entry.isIntersecting;
+        update();
+        if (onScreen && !arrived) { arrived = true; window.setTimeout(hop, 350); }
+      }, { threshold: 0.35 }).observe(cover);
+      cover.addEventListener("mouseenter", () => { if (arrived && hoverPointer.matches) hop(); });
+      update();
+    });
+
     // Photo wall: a pause control for the drift, and a native dialog that
     // shows each photograph full size. Esc closes it, arrow keys and the
     // buttons step through in colour order (left to right across the rows),
