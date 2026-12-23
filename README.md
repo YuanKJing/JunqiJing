@@ -112,8 +112,7 @@ files.
 
 Add a page bundle under `content/publication/` with author metadata and a `featured.jpg` figure. Add its page path, venue, year, summary, and resource links to `publication.items` in `data/portfolio.yaml`, newest first. Set `status: Under review` for submissions; omit it for accepted papers. Cards share the same layout and display only available resource links.
 
-`authors_short` shortens a long author list on the card only, and `teaser_video`
-adds a muted clip that plays over the cover on hover. A card without a `venue`
+`teaser_video` adds a muted clip that plays over the cover on hover. A card without a `venue`
 or `logo` shows no mark.
 
 ## Prepare phone or MOV footage
