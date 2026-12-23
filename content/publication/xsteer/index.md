@@ -1,38 +1,7 @@
 ---
 title: 'XSteer: A Benchmark for Robot Policy Steerability'
-authors:
-  - He-Yang Xu
-  - Pingyue Sheng
-  - Xinyao Qin
-  - Yujie Zhao
-  - Jiaxin Fang
-  - Ruoqu Chen
-  - Chenyu Zhang
-  - Yidan Lu
-  - Yuxiang Xie
-  - Wenbo Zhang
-  - Mingyuan Jia
-  - Feiyang Xue
-  - Jiajun Liu
-  - Lvpan Cai
-  - Yiduo Li
-  - Jiyuan Liu
-  - Baijun Ye
-  - admin
-  - Xiaoyan Cong
-  - Yuyang Wang
-  - Qiwei Li
-  - Tianfan Xue
-  - Ping Luo
-  - Xiu-Shen Wei
-  - Wei Sui
-  - Weiyu Liu
-  - Xueyan Zou
-  - Jiayuan Gu
-  - Hang Zhao
-  - Weikang Wan
-  - Yuxiang Gao
-  - Mengdi Xu
+authors: []
+profile: false
 date: '2026-12-22'
 publishDate: '2026-12-22'
 publication_types:

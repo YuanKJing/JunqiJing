@@ -210,8 +210,6 @@ publication:
     venue: Tech Report
     year: '2026'
     title: 'XSteer: A Benchmark for Robot Policy Steerability'
-    # 32 authors: the card shows a short list, the paper's page shows them all.
-    authors_short: [He-Yang Xu, Pingyue Sheng, …, admin, …, Weikang Wan, Yuxiang Gao, Mengdi Xu]
     logo: media/coco-matrix-logo.png
     logo_alt: COCO Matrix
     teaser_video: videos/teasers/xsteer.mp4

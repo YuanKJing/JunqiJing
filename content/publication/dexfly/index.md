@@ -1,20 +1,7 @@
 ---
 title: 'DexFly: Learning Interaction-Centric Dexterous Control with Sparse Prompts'
-authors:
-  - Ruoqu Chen
-  - Weili Fu
-  - Liangliang
-  - Tianxing Zhou
-  - Zihao Wang
-  - Mingwei Qiu
-  - admin
-  - Feixiang Ruan
-  - Liu Cao
-  - Jiaxin Fang
-  - Pingyue Sheng
-  - Weikang Wan
-  - Yuxiang Gao
-  - Mengdi Xu
+authors: []
+profile: false
 date: '2026-12-21'
 publishDate: '2026-12-21'
 publication_types:
