@@ -21,6 +21,8 @@ The site is built with Hugo Blox and deployed to GitHub Pages.
   a `cite.bib` beside a paper's `index.md` adds the BibTeX panel.
 - Paper without a page yet (under anonymous review): leave out `page` and
   give `cover_logo` (with `cover_alt`) for the method's own logo, or
+  `cover_wall` for the Drill cover (`layouts/partials/drill-cover.html`, a
+  loop of real-robot clips behind the animated wordmark), or
   `cover_text` for a typeset cover (Shrikhand, `static/fonts`, OFL), and
   `coming_soon` for the animated line (`layouts/partials/coming-soon.html`).
 - Hobbies photo wall: put the photographs in one folder and run

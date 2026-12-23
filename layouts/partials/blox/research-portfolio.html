@@ -286,7 +286,10 @@
           {{ $abstract = .Params.abstract }}
           {{ $bib = .Resources.GetMatch "cite.bib" }}
         {{ end }}
-      <article class="publication-card" id="paper-{{ $publication.id | default $slug }}">
+      <article class="publication-card{{ if $publication.cover_wall }} publication-card--feature{{ end }}" id="paper-{{ $publication.id | default $slug }}">
+        {{ with $publication.cover_wall }}
+        {{ partial "drill-cover.html" (dict "video" .video "poster" .poster "alt" $publication.cover_alt) }}
+        {{ else }}
         <div class="paper-visual{{ if not (or $publication.venue $publication.logo) }} paper-visual--logo{{ end }}">
           {{ with $publication.cover_logo }}{{ with resources.Get . }}
             <img class="paper-cover__logo" src="{{ .RelPermalink }}" width="415" height="180" alt="{{ $publication.cover_alt }}" decoding="async">
@@ -338,6 +341,7 @@
           {{ end }}
           {{ end }}
         </div>
+        {{ end }}
 
         <div class="publication-copy">
           {{ if or $publication.venue $publication.status }}
@@ -346,7 +350,14 @@
             {{ with $publication.status }}<span class="publication-status">{{ . }}</span>{{ end }}
           </div>
           {{ end }}
-          <h3>{{ with $paperPage }}<a href="{{ .RelPermalink }}">{{ $publication.title }}</a>{{ else }}{{ $publication.title }}{{ end }}</h3>
+          <h3>{{ with $paperPage }}<a href="{{ .RelPermalink }}">{{ $publication.title }}</a>{{ else }}{{ $publication.title }}{{ end }}{{ with $publication.subtitle }} <span class="publication-subtitle">{{ . }}</span>{{ end }}</h3>
+          {{/* A paper without its own page lists its authors in the data file. */}}
+          {{ with $publication.authors }}
+            <p class="publication-authors">
+              {{ $last := sub (len .) 1 }}{{ range $index, $author := . }}{{ if $index }} {{ end }}<span class="publication-author">{{ if $author.me }}<strong>{{ $author.name }}</strong>{{ else }}{{ $author.name }}{{ end }}{{ with $author.mark }}<sup aria-label="{{ if eq . "*" }}equal contribution{{ else }}corresponding author{{ end }}">{{ . }}</sup>{{ end }}{{ if lt $index $last }} ·{{ end }}</span>{{ end }}
+            </p>
+            <p class="publication-marks"><span><sup aria-hidden="true">*</sup>Equal contribution</span> <span><sup aria-hidden="true">†</sup>Corresponding authors</span></p>
+          {{ end }}
           {{ with $paperPage }}{{ with .Params.authors }}
             <p class="publication-authors">
               {{ range $index, $author := . }}{{ if $index }} · {{ end }}{{ if eq $author "admin" }}<strong>Junqi Jing</strong>{{ else }}{{ $author }}{{ end }}{{ end }}

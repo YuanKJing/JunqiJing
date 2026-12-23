@@ -1,0 +1,44 @@
+{{/*
+  Cover of the Drill card: real-robot clips drift past on a tilted wall and
+  the method's wordmark stands alone in the middle. The amber token hops across
+  the letters and colours each one it lands on, as on the project page. Without
+  script or motion the wall is its poster and the wordmark is simply coloured.
+  Usage: {{ partial "drill-cover.html" (dict "video" … "poster" … "alt" …) }}
+*/}}
+<div class="paper-visual paper-visual--wall" data-wall>
+  <video class="wall-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"
+    {{ with resources.Get .poster }}poster="{{ .RelPermalink }}"{{ end }}>
+    <source src="{{ .video | relURL }}" type="video/mp4">
+  </video>
+  <svg class="drill-mark" viewBox="10 4 435 194" role="img" aria-label="{{ .alt }}">
+    <g class="ltr l1">
+      <path class="s" d="M35,176 L35,26" style="--c:#11b8a4"/>
+      <path class="s" d="M35,26 H68 A75,75 0 0 1 68,176 H35" style="--c:#12a5c6"/>
+      <circle class="dot" cx="35" cy="176" r="5.5"/><circle class="dot" cx="35" cy="26" r="5.5"/>
+    </g>
+    <g class="ltr l2">
+      <path class="s" d="M203,76 L203,176" style="--c:#2e8cf2"/>
+      <path class="s" d="M203,128 A52,52 0 0 1 255,76 H262" style="--c:#3f72f6"/>
+      <circle class="dot" cx="203" cy="76" r="5.5"/><circle class="dot" cx="203" cy="128" r="5.5"/>
+    </g>
+    <g class="ltr l3">
+      <path class="s" d="M310,80 L310,176" style="--c:#6b68ff"/>
+      <circle class="dot" cx="310" cy="80" r="5.5"/>
+    </g>
+    <g class="ltr l4">
+      <path class="s" d="M365,26 L365,176" style="--c:#8f60f7"/>
+      <circle class="dot" cx="365" cy="26" r="5.5"/>
+    </g>
+    <g class="ltr l5">
+      <path class="s" d="M420,26 L420,176" style="--c:#b157f3"/>
+      <circle class="dot" cx="420" cy="26" r="5.5"/>
+    </g>
+    <g class="hop"><g class="tok">
+      <circle cx="310" cy="34" r="17" fill="#f7a80a"/>
+      <circle cx="310" cy="34" r="9.5" fill="none" stroke="#fff" stroke-width="3"/>
+    </g></g>
+  </svg>
+  <button type="button" class="wall-toggle" aria-pressed="false" aria-label="Pause the video wall" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="wall-toggle__pause" d="M8 6v12M16 6v12"/><path class="wall-toggle__play" d="M8.5 5.8v12.4L18.5 12z"/></svg>
+  </button>
+</div>
