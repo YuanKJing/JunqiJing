@@ -151,12 +151,13 @@ hugo --gc --minify
 Pushing to `main` runs the GitHub Pages workflow in
 `.github/workflows/publish.yaml`.
 
-### LFF-Bench publication assets
+### LEAF publication assets
 
-- Cover: Figure 1(b), rendered from the author-provided LFF-Bench manuscript; shows failure categories and a long-horizon task.
+- LEAF was called LFF-Bench until its arXiv release; the page keeps the address `/publication/lff-bench/`.
+- Cover: Figure 1(b), cropped from the overview figure on https://peter-cuhk.github.io/LEAF/; shows failure categories and a long-horizon task.
 - CVPR mark: official conference navigation logo, https://cvpr.thecvf.com/static/core/img/cvpr-navbar-logo.svg.
 - `conference_logo` overrides the default ICLR mark for a publication card.
-- LFF-Bench intentionally has an empty author list and is labeled CVPR 2027 (under review). Its OpenReview link is retained; no PDF link is advertised before one is available on the submission page.
+- LEAF intentionally has an empty author list and is labeled CVPR 2027 (under review). It links to the project page, arXiv (2611.36670), and OpenReview.
 
 ### XSteer and DexFly publication assets
 
