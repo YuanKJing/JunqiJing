@@ -59,7 +59,7 @@ robot_demos:
     From teleoperated demonstrations to model-driven manipulation: a look at
     real-world robot interaction, data collection, and coordinated control.
   # One card holding the real-robot demos of the Drill paper (under review):
-  # a 3 x 2 grid, dexterous hand first, then the Piper arms.
+  # a 3 x 2 grid, dexterous hand first, then the Astribot humanoid and the Piper arms.
   drill:
     id: drill
     status: Under review
@@ -69,8 +69,9 @@ robot_demos:
     intro: >-
       Coding agents write long manipulation programs from a few demonstrations,
       then fix each failure at the smallest scope that can fix it. Six
-      real-robot tasks: three with a Sharpa dexterous hand, then three with
-      Piper arms. Each clip is sped up, with its speed shown on screen.
+      real-robot tasks: three with a Sharpa dexterous hand, one with an Astribot
+      humanoid, and two with Piper arms. Each clip is sped up, with its speed
+      shown on screen.
     videos:
       - title: Cola Can from Between the Bottles
         text: >-
@@ -91,12 +92,12 @@ robot_demos:
           type and grips higher, and the retry places the bottle.
         video: videos/drill/pill-bottle.mp4
         poster: images/demos/drill-pill-bottle.jpg
-      - title: Two-Arm Tower of Hanoi
+      - title: Cup from the Counter to the Desk
         text: >-
-          Two arms share a seven-move program. This clip follows one move
-          through its stages, each ending with a check the agent wrote.
-        video: videos/drill/two-arm-hanoi.mp4
-        poster: images/demos/drill-two-arm-hanoi.jpg
+          A humanoid drives to the counter, picks up a paper cup, and sets it
+          down beside the kettle, with checks along the way.
+        video: videos/drill/cup-to-desk.mp4
+        poster: images/demos/drill-cup-to-desk.jpg
       - title: One-Arm Ring Tower
         text: >-
           The green ring slips off, so the agent fixes that step and resumes
